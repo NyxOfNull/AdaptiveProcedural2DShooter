@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EnemyEntry" format=3 uid="uid://dshwje5kllo51"]
+
+[ext_resource type="Script" uid="uid://c5w7ovpx3v5xc" path="res://enemies/enemy_entry.gd" id="1_5trrf"]
+
+[resource]
+script = ExtResource("1_5trrf")
+min_level = 3
+weight = 2.0
+metadata/_custom_type_script = "uid://c5w7ovpx3v5xc"

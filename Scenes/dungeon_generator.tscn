@@ -11,9 +11,11 @@
 [ext_resource type="Resource" uid="uid://b07ymc5d78xdk" path="res://items/pistol_item.tres" id="9_2dvlo"]
 [ext_resource type="Script" uid="uid://b17gdolk54sql" path="res://enemies/dungeon_navigation.gd" id="10_ql4k2"]
 [ext_resource type="Script" uid="uid://1haqyhmgh135" path="res://enemies/enemy_spawner.gd" id="11_fp3tb"]
-[ext_resource type="PackedScene" uid="uid://b4jv8cybi7sgv" path="res://enemies/grunt/grunt.tscn" id="12_rucmt"]
+[ext_resource type="Script" uid="uid://c5w7ovpx3v5xc" path="res://enemies/enemy_entry.gd" id="12_1v52o"]
 [ext_resource type="Script" uid="uid://dqfcgc005it7v" path="res://levels/level_manager.gd" id="13_d2yoa"]
+[ext_resource type="Resource" uid="uid://da5ghvik2y00i" path="res://enemies/entries/grunt.tres" id="13_gaitn"]
 [ext_resource type="PackedScene" uid="uid://boqcgsqiwu8d3" path="res://levels/exit_portal.tscn" id="14_hwp8f"]
+[ext_resource type="Resource" uid="uid://cf03o1muhm74b" path="res://enemies/entries/charger.tres" id="14_w6ds6"]
 [ext_resource type="PackedScene" uid="uid://j6xdeyco6c2m" path="res://levels/level_hud.tscn" id="15_80qpe"]
 [ext_resource type="PackedScene" uid="uid://cd2nklvk2dh2d" path="res://levels/victory_screen.tscn" id="16_d6s3k"]
 [ext_resource type="PackedScene" uid="uid://hy83wg4mhdbs" path="res://ui/pause_menu.tscn" id="17_353x0"]
@@ -46,7 +48,7 @@ script = ExtResource("10_ql4k2")
 
 [node name="EnemySpawner" type="Node2D" parent="." unique_id=2052546319]
 script = ExtResource("11_fp3tb")
-enemy_pool = Array[PackedScene]([ExtResource("12_rucmt")])
+enemy_pool = Array[ExtResource("12_1v52o")]([ExtResource("13_gaitn"), ExtResource("14_w6ds6")])
 
 [node name="LevelManager" type="Node" parent="." unique_id=761745701]
 script = ExtResource("13_d2yoa")

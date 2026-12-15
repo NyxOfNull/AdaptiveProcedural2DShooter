@@ -2,7 +2,9 @@ extends Node2D
 ## AP2DS - Places enemies in rooms after each dungeon is generated.
 ## Must be a direct child of the dungeon generator node.
 
-@export var enemy_pool: Array[PackedScene] = []
+## The spawn table. Each entry = enemy scene + first level it appears on + how common it is.
+@export var enemy_pool: Array[EnemyEntry] = []
+## Used only when there is no LevelManager (it normally provides the counts per level).
 @export_range(0, 6) var min_per_room: int = 1
 @export_range(0, 6) var max_per_room: int = 2
 @export var skip_start_room: bool = true
@@ -37,10 +39,12 @@ func _spawn() -> void:
 	var manager := get_tree().get_first_node_in_group("level_manager")
 	var lo := min_per_room
 	var hi := max_per_room
+	var level := 1
 	if manager != null:
 		var counts: Vector2i = manager.enemy_counts()
 		lo = counts.x
 		hi = counts.y
+		level = manager.level
 
 	var start_id: int = dungeon.get_start_room_id()
 	for id in range(dungeon.rooms.size()):
@@ -52,8 +56,10 @@ func _spawn() -> void:
 			var cell := Vector2i(
 				rng.randi_range(rect.position.x, rect.end.x - 1),
 				rng.randi_range(rect.position.y, rect.end.y - 1))
-			var scene: PackedScene = enemy_pool[rng.randi_range(0, enemy_pool.size() - 1)]
-			var enemy := scene.instantiate() as Enemy
+			var entry := _pick_entry(rng, level)
+			if entry == null:
+				continue
+			var enemy := entry.scene.instantiate() as Enemy
 			if enemy == null:
 				push_error("[EnemySpawner] An enemy scene's root must use a script extending Enemy.")
 				return
@@ -61,3 +67,21 @@ func _spawn() -> void:
 			add_child(enemy)
 			if manager != null:
 				manager.scale_enemy(enemy)
+
+
+# Weighted random pick among the entries whose min_level has been reached.
+func _pick_entry(rng: RandomNumberGenerator, level: int) -> EnemyEntry:
+	var allowed: Array[EnemyEntry] = []
+	var total := 0.0
+	for entry in enemy_pool:
+		if entry != null and entry.scene != null and entry.min_level <= level:
+			allowed.append(entry)
+			total += maxf(entry.weight, 0.0)
+	if allowed.is_empty() or total <= 0.0:
+		return null
+	var roll := rng.randf() * total
+	for entry in allowed:
+		roll -= maxf(entry.weight, 0.0)
+		if roll <= 0.0:
+			return entry
+	return allowed.back()

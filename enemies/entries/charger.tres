@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyEntry" format=3 uid="uid://cf03o1muhm74b"]
+
+[ext_resource type="Script" uid="uid://c5w7ovpx3v5xc" path="res://enemies/enemy_entry.gd" id="1_k3b7o"]
+[ext_resource type="PackedScene" uid="uid://bb363f5gvkrkm" path="res://enemies/charger/charger.tscn" id="1_p3q20"]
+
+[resource]
+script = ExtResource("1_k3b7o")
+scene = ExtResource("1_p3q20")
+min_level = 4
+weight = 1.5
+metadata/_custom_type_script = "uid://c5w7ovpx3v5xc"
