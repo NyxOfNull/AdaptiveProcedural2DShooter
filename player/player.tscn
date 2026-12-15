@@ -13,6 +13,8 @@
 [ext_resource type="Resource" uid="uid://b07ymc5d78xdk" path="res://items/pistol_item.tres" id="13_32hag"]
 [ext_resource type="PackedScene" uid="uid://tg0r1jmjwmp6" path="res://UI/inventory_screen.tscn" id="13_yllr7"]
 [ext_resource type="PackedScene" uid="uid://bq1wi42k3seho" path="res://UI/hotbar.tscn" id="14_kb6p2"]
+[ext_resource type="PackedScene" uid="uid://crbb6figntrhn" path="res://UI/health_bar.tscn" id="14_wodsf"]
+[ext_resource type="PackedScene" uid="uid://c64d0jji3we0b" path="res://UI/game_over_screen.tscn" id="15_32hag"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjxoa"]
 atlas = ExtResource("2_g1dw6")
@@ -467,3 +469,9 @@ inventory = NodePath("../Inventory")
 
 [node name="InventoryScreen" parent="." unique_id=218099581 node_paths=PackedStringArray("inventory") instance=ExtResource("13_yllr7")]
 inventory = NodePath("../Inventory")
+
+[node name="HealthBar" parent="." unique_id=2077239152 node_paths=PackedStringArray("health") instance=ExtResource("14_wodsf")]
+health = NodePath("../Health")
+
+[node name="GameOverScreen" parent="." unique_id=375250480 node_paths=PackedStringArray("health") instance=ExtResource("15_32hag")]
+health = NodePath("../Health")

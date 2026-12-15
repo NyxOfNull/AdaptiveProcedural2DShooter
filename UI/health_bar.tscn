@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://crbb6figntrhn"]
+
+[ext_resource type="Script" uid="uid://bel8ulegbm5x3" path="res://UI/health_bar.gd" id="1_6f3ms"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0yf5l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tqipt"]
+bg_color = Color(1, 0, 0, 1)
+
+[node name="HealthBar" type="CanvasLayer" unique_id=2077239152]
+script = ExtResource("1_6f3ms")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=785805223]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Row" type="HBoxContainer" parent="Margin" unique_id=53341200]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="Bar" type="ProgressBar" parent="Margin/Row" unique_id=79393235]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 18)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_0yf5l")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tqipt")
+show_percentage = false
+
+[node name="Value" type="Label" parent="Margin/Row" unique_id=1300419261]
+unique_name_in_owner = true
+layout_mode = 2
+text = "100 / 100"
