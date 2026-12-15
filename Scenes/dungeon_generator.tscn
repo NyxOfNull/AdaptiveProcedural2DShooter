@@ -12,6 +12,10 @@
 [ext_resource type="Script" uid="uid://b17gdolk54sql" path="res://enemies/dungeon_navigation.gd" id="10_lorkv"]
 [ext_resource type="Script" uid="uid://1haqyhmgh135" path="res://enemies/enemy_spawner.gd" id="11_f588s"]
 [ext_resource type="PackedScene" uid="uid://b4jv8cybi7sgv" path="res://enemies/grunt/grunt.tscn" id="12_84eyi"]
+[ext_resource type="Script" uid="uid://dqfcgc005it7v" path="res://Levels/level_manager.gd" id="13_84eyi"]
+[ext_resource type="PackedScene" uid="uid://boqcgsqiwu8d3" path="res://Levels/exit_portal.tscn" id="14_ae5n4"]
+[ext_resource type="PackedScene" uid="uid://j6xdeyco6c2m" path="res://Levels/level_hud.tscn" id="15_6k8br"]
+[ext_resource type="PackedScene" uid="uid://cd2nklvk2dh2d" path="res://Levels/victory_screen.tscn" id="16_1qed7"]
 
 [node name="DungeonGenerator" type="Node2D" unique_id=1014127506 node_paths=PackedStringArray("floor_layer", "wall_layer")]
 script = ExtResource("1_x1wjd")
@@ -39,3 +43,13 @@ script = ExtResource("10_lorkv")
 [node name="EnemySpawner" type="Node2D" parent="." unique_id=2052546319]
 script = ExtResource("11_f588s")
 enemy_pool = Array[PackedScene]([ExtResource("12_84eyi")])
+
+[node name="LevelManager" type="Node" parent="." unique_id=761745701]
+script = ExtResource("13_84eyi")
+portal_scene = ExtResource("14_ae5n4")
+
+[node name="LevelHud" parent="." unique_id=56372237 node_paths=PackedStringArray("manager") instance=ExtResource("15_6k8br")]
+manager = NodePath("../LevelManager")
+
+[node name="VictoryScreen" parent="." unique_id=375250480 node_paths=PackedStringArray("manager") instance=ExtResource("16_1qed7")]
+manager = NodePath("../LevelManager")

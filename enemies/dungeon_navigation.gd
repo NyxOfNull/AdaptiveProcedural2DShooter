@@ -5,7 +5,6 @@ extends Node
 var dungeon: Node
 var grid := AStarGrid2D.new()
 
-
 func _ready() -> void:
 	add_to_group("dungeon_navigation")
 	dungeon = get_parent()

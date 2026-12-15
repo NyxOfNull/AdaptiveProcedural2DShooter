@@ -47,4 +47,4 @@ text = "Retry (same seed)"
 [node name="NewButton" type="Button" parent="Center/Box/Buttons" unique_id=1119062397]
 unique_name_in_owner = true
 layout_mode = 2
-text = "New dungeon"
+text = "New Run"

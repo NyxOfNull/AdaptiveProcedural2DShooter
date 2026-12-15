@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cd2nklvk2dh2d"]
+
+[ext_resource type="Script" uid="uid://bec4mxw35u1jb" path="res://Levels/victory_screen.gd" id="1_3ygac"]
+
+[node name="VictoryScreen" type="CanvasLayer" unique_id=375250480]
+script = ExtResource("1_3ygac")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=903940321]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6509804)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1281808143]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="Center" unique_id=2032273786]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Box" unique_id=2059497930]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "YOU WIN"
+horizontal_alignment = 1
+
+[node name="Info" type="Label" parent="Center/Box" unique_id=1337977290]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Box" unique_id=36404064]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NewButton" type="Button" parent="Center/Box/Buttons" unique_id=1119062397]
+unique_name_in_owner = true
+layout_mode = 2
+text = "New  Run"

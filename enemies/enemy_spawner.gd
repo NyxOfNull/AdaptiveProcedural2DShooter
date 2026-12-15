@@ -34,12 +34,20 @@ func _spawn() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = dungeon.current_seed * 17 + 104729
 
+	var manager := get_tree().get_first_node_in_group("level_manager")
+	var lo := min_per_room
+	var hi := max_per_room
+	if manager != null:
+		var counts: Vector2i = manager.enemy_counts()
+		lo = counts.x
+		hi = counts.y
+
 	var start_id: int = dungeon.get_start_room_id()
 	for id in range(dungeon.rooms.size()):
 		if skip_start_room and id == start_id:
 			continue
 		var rect: Rect2i = dungeon.get_room_rect_tiles(id).grow(-1)   # keep off the wall edges
-		var count := rng.randi_range(mini(min_per_room, max_per_room), max_per_room)
+		var count := rng.randi_range(mini(lo, hi), hi)
 		for k in range(count):
 			var cell := Vector2i(
 				rng.randi_range(rect.position.x, rect.end.x - 1),
@@ -51,3 +59,5 @@ func _spawn() -> void:
 				return
 			enemy.position = (Vector2(cell) + Vector2(0.5, 0.5)) * float(dungeon.tile_size)
 			add_child(enemy)
+			if manager != null:
+				manager.scale_enemy(enemy)

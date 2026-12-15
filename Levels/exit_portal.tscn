@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://boqcgsqiwu8d3"]
+
+[ext_resource type="Script" uid="uid://ngj2qpb2thr5" path="res://Levels/exit_portal.gd" id="1_muyq8"]
+[ext_resource type="Texture2D" uid="uid://gathjjabbyf6" path="res://Assets/portal.png" id="2_1rt5b"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_py7os"]
+radius = 7.28011
+
+[node name="ExitPortal" type="Area2D" unique_id=1137928747]
+script = ExtResource("1_muyq8")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1993747931]
+scale = Vector2(0.095, 0.095)
+texture = ExtResource("2_1rt5b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1086716911]
+shape = SubResource("CircleShape2D_py7os")

@@ -33,6 +33,7 @@ var _winding_up := false
 
 
 func _ready() -> void:
+	add_to_group("enemies")
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	collision_layer = 4                      # layer 3 = enemies
 	collision_mask = 1 | 2                   # collides with walls (1) and the player (2)

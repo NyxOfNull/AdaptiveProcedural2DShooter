@@ -57,5 +57,8 @@ func _on_retry() -> void:
 
 
 func _on_new() -> void:
-	if dungeon != null:
+	var manager := get_tree().get_first_node_in_group("level_manager")
+	if manager != null:
+		manager.start_new_run()                  # back to level 1 with a new run seed
+	elif dungeon != null:
 		dungeon.generate_new_random_dungeon()
