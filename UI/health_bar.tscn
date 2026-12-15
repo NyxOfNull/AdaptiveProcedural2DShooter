@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crbb6figntrhn"]
 
-[ext_resource type="Script" uid="uid://bel8ulegbm5x3" path="res://UI/health_bar.gd" id="1_6f3ms"]
+[ext_resource type="Script" uid="uid://bel8ulegbm5x3" path="res://ui/health_bar.gd" id="1_6f3ms"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0yf5l"]
 

@@ -1,55 +1,64 @@
 [gd_scene format=3 uid="uid://deamfuovs1wyr"]
 
-[ext_resource type="Script" uid="uid://rbq77n74d874" path="res://Scripts/dungeon_generator.gd" id="1_x1wjd"]
-[ext_resource type="TileSet" uid="uid://b76o2pybityty" path="res://Tilesets/dungeon_stone/dungeon_stone.tres" id="2_mvshf"]
-[ext_resource type="PackedScene" uid="uid://bsnh8bejfcfib" path="res://player/player.tscn" id="3_iim3m"]
-[ext_resource type="Script" uid="uid://bbgdnh1pggsju" path="res://pickups/pickup_spawner.gd" id="4_u45cc"]
-[ext_resource type="PackedScene" uid="uid://807vqn5b5k5m" path="res://pickups/pickup.tscn" id="5_lorkv"]
-[ext_resource type="Script" uid="uid://4lqtowd0rdoh" path="res://items/item_data.gd" id="6_8gyfi"]
-[ext_resource type="Resource" uid="uid://bxsnds0x5qwen" path="res://items/sword_item.tres" id="7_f588s"]
-[ext_resource type="Resource" uid="uid://bx5r0sra7ko8r" path="res://items/shotgun_item.tres" id="8_84eyi"]
-[ext_resource type="Resource" uid="uid://b07ymc5d78xdk" path="res://items/pistol_item.tres" id="9_ae5n4"]
-[ext_resource type="Script" uid="uid://b17gdolk54sql" path="res://enemies/dungeon_navigation.gd" id="10_lorkv"]
-[ext_resource type="Script" uid="uid://1haqyhmgh135" path="res://enemies/enemy_spawner.gd" id="11_f588s"]
-[ext_resource type="PackedScene" uid="uid://b4jv8cybi7sgv" path="res://enemies/grunt/grunt.tscn" id="12_84eyi"]
-[ext_resource type="Script" uid="uid://dqfcgc005it7v" path="res://Levels/level_manager.gd" id="13_84eyi"]
-[ext_resource type="PackedScene" uid="uid://boqcgsqiwu8d3" path="res://Levels/exit_portal.tscn" id="14_ae5n4"]
-[ext_resource type="PackedScene" uid="uid://j6xdeyco6c2m" path="res://Levels/level_hud.tscn" id="15_6k8br"]
-[ext_resource type="PackedScene" uid="uid://cd2nklvk2dh2d" path="res://Levels/victory_screen.tscn" id="16_1qed7"]
+[ext_resource type="Script" uid="uid://rbq77n74d874" path="res://scripts/dungeon_generator.gd" id="1_7ql10"]
+[ext_resource type="TileSet" uid="uid://b76o2pybityty" path="res://tilesets/dungeon_stone/dungeon_stone.tres" id="2_7ql10"]
+[ext_resource type="PackedScene" uid="uid://bsnh8bejfcfib" path="res://player/player.tscn" id="3_1v52o"]
+[ext_resource type="Script" uid="uid://bbgdnh1pggsju" path="res://pickups/pickup_spawner.gd" id="4_gaitn"]
+[ext_resource type="PackedScene" uid="uid://807vqn5b5k5m" path="res://pickups/pickup.tscn" id="5_w6ds6"]
+[ext_resource type="Script" uid="uid://4lqtowd0rdoh" path="res://items/item_data.gd" id="6_q8fek"]
+[ext_resource type="Resource" uid="uid://bxsnds0x5qwen" path="res://items/sword_item.tres" id="7_mbg4v"]
+[ext_resource type="Resource" uid="uid://bx5r0sra7ko8r" path="res://items/shotgun_item.tres" id="8_swhr7"]
+[ext_resource type="Resource" uid="uid://b07ymc5d78xdk" path="res://items/pistol_item.tres" id="9_2dvlo"]
+[ext_resource type="Script" uid="uid://b17gdolk54sql" path="res://enemies/dungeon_navigation.gd" id="10_ql4k2"]
+[ext_resource type="Script" uid="uid://1haqyhmgh135" path="res://enemies/enemy_spawner.gd" id="11_fp3tb"]
+[ext_resource type="PackedScene" uid="uid://b4jv8cybi7sgv" path="res://enemies/grunt/grunt.tscn" id="12_rucmt"]
+[ext_resource type="Script" uid="uid://dqfcgc005it7v" path="res://levels/level_manager.gd" id="13_d2yoa"]
+[ext_resource type="PackedScene" uid="uid://boqcgsqiwu8d3" path="res://levels/exit_portal.tscn" id="14_hwp8f"]
+[ext_resource type="PackedScene" uid="uid://j6xdeyco6c2m" path="res://levels/level_hud.tscn" id="15_80qpe"]
+[ext_resource type="PackedScene" uid="uid://cd2nklvk2dh2d" path="res://levels/victory_screen.tscn" id="16_d6s3k"]
+[ext_resource type="PackedScene" uid="uid://hy83wg4mhdbs" path="res://ui/pause_menu.tscn" id="17_353x0"]
 
 [node name="DungeonGenerator" type="Node2D" unique_id=1014127506 node_paths=PackedStringArray("floor_layer", "wall_layer")]
-script = ExtResource("1_x1wjd")
-min_room_size = 8
+script = ExtResource("1_7ql10")
+dungeon_width = 160
+dungeon_height = 100
+room_count = 16
+min_room_size = 12
+max_room_size = 24
+room_spacing = 12
+extra_connection_chance = 0.7
 floor_layer = NodePath("FloorLayer")
 wall_layer = NodePath("WallLayer")
 use_wall_variants = true
 
 [node name="FloorLayer" type="TileMapLayer" parent="." unique_id=1287089869]
-tile_set = ExtResource("2_mvshf")
+tile_set = ExtResource("2_7ql10")
 
 [node name="WallLayer" type="TileMapLayer" parent="." unique_id=18622455]
-tile_set = ExtResource("2_mvshf")
+tile_set = ExtResource("2_7ql10")
 
-[node name="Player" parent="." unique_id=2052652639 instance=ExtResource("3_iim3m")]
+[node name="Player" parent="." unique_id=2052652639 instance=ExtResource("3_1v52o")]
 
 [node name="PickupSpawner" type="Node2D" parent="." unique_id=1612830475]
-script = ExtResource("4_u45cc")
-pickup_scene = ExtResource("5_lorkv")
-loot_pool = Array[ExtResource("6_8gyfi")]([ExtResource("7_f588s"), ExtResource("8_84eyi"), ExtResource("9_ae5n4")])
+script = ExtResource("4_gaitn")
+pickup_scene = ExtResource("5_w6ds6")
+loot_pool = Array[ExtResource("6_q8fek")]([ExtResource("7_mbg4v"), ExtResource("8_swhr7"), ExtResource("9_2dvlo")])
 
 [node name="Navigation" type="Node" parent="." unique_id=565766435]
-script = ExtResource("10_lorkv")
+script = ExtResource("10_ql4k2")
 
 [node name="EnemySpawner" type="Node2D" parent="." unique_id=2052546319]
-script = ExtResource("11_f588s")
-enemy_pool = Array[PackedScene]([ExtResource("12_84eyi")])
+script = ExtResource("11_fp3tb")
+enemy_pool = Array[PackedScene]([ExtResource("12_rucmt")])
 
 [node name="LevelManager" type="Node" parent="." unique_id=761745701]
-script = ExtResource("13_84eyi")
-portal_scene = ExtResource("14_ae5n4")
+script = ExtResource("13_d2yoa")
+portal_scene = ExtResource("14_hwp8f")
 
-[node name="LevelHud" parent="." unique_id=56372237 node_paths=PackedStringArray("manager") instance=ExtResource("15_6k8br")]
+[node name="LevelHud" parent="." unique_id=56372237 node_paths=PackedStringArray("manager") instance=ExtResource("15_80qpe")]
 manager = NodePath("../LevelManager")
 
-[node name="VictoryScreen" parent="." unique_id=375250480 node_paths=PackedStringArray("manager") instance=ExtResource("16_1qed7")]
+[node name="VictoryScreen" parent="." unique_id=375250480 node_paths=PackedStringArray("manager") instance=ExtResource("16_d6s3k")]
 manager = NodePath("../LevelManager")
+
+[node name="PauseMenu" parent="." unique_id=1549276489 instance=ExtResource("17_353x0")]

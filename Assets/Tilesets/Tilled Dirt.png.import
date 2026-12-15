@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bt5eox4w30jr3"
-path="res://.godot/imported/Tilled Dirt.png-75b4c7786c22095953e60848b5494b7c.ctex"
+path="res://.godot/imported/Tilled Dirt.png-74f9e8ef188d0bdb93652eeb446f3ab9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Tilesets/Tilled Dirt.png"
-dest_files=["res://.godot/imported/Tilled Dirt.png-75b4c7786c22095953e60848b5494b7c.ctex"]
+source_file="res://assets/tilesets/Tilled Dirt.png"
+dest_files=["res://.godot/imported/Tilled Dirt.png-74f9e8ef188d0bdb93652eeb446f3ab9.ctex"]
 
 [params]
 

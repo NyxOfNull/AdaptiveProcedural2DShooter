@@ -38,9 +38,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
 		_set_open(not visible)
 		get_viewport().set_input_as_handled()
-	elif visible and event.is_action_pressed("ui_cancel"):
-		_set_open(false)
-		get_viewport().set_input_as_handled()
 
 
 func _set_open(open: bool) -> void:
@@ -101,7 +98,7 @@ func _build() -> void:
 	_info.custom_minimum_size = Vector2(0, 40)
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(_info)
-	box.add_child(_make_label("Click an item, then another slot, to move or swap.   Tab / I / Esc closes.", 11))
+	box.add_child(_make_label("Click an item, then another slot, to move or swap.   Tab / I closes.", 11))
 
 
 func _make_label(text: String, font_size: int) -> Label:

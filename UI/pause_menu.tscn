@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://hy83wg4mhdbs"]
+
+[ext_resource type="Script" uid="uid://hph3iaaoi6v8" path="res://ui/pause_menu.gd" id="1_ltd3m"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1549276489]
+script = ExtResource("1_ltd3m")
+main_menu_path = "uid://bmjcf8tajtnx2"
+
+[node name="Dim" type="ColorRect" parent="." unique_id=572957659]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.37254903, 0.37254903, 0.37254903, 0.4862745)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=643251678]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="Center" unique_id=2064401964]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Box" unique_id=1646172933]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Center/Box" unique_id=2087063614]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="Center/Box" unique_id=1260235081]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+text = "Restrart"
+
+[node name="MenuButton" type="Button" parent="Center/Box" unique_id=1091745446]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+text = "Menu"
+
+[node name="QuitButton" type="Button" parent="Center/Box" unique_id=1052837654]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+text = "Quit"

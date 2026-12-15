@@ -86,7 +86,10 @@ func start_new_run() -> void:
 
 
 func _begin_run(first: bool) -> void:
-	current_run_seed = run_seed if run_seed != 0 else _random_seed()
+	var chosen := run_seed
+	if first and RunSettings.run_seed != 0:
+		chosen = RunSettings.run_seed            # a seed typed in the main menu wins
+	current_run_seed = chosen if chosen != 0 else _random_seed()
 	level = clampi(debug_start_level, 1, total_levels) if first else 1
 	_apply_level_config()
 	print("[Run] run seed %d, starting at level %d" % [current_run_seed, level])

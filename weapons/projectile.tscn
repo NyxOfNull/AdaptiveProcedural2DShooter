@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cmvtdlna1t6hu"]
 
 [ext_resource type="Script" uid="uid://bce32w7dtxher" path="res://weapons/projectile.gd" id="1_wiw7v"]
-[ext_resource type="Texture2D" uid="uid://cubcxw3n6w7a2" path="res://Assets/bullet.png" id="2_sv2v0"]
+[ext_resource type="Texture2D" uid="uid://cubcxw3n6w7a2" path="res://assets/bullet.png" id="2_sv2v0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_py7os"]
 radius = 3.0

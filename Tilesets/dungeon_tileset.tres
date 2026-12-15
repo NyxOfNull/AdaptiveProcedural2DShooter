@@ -1,8 +1,8 @@
 [gd_resource type="TileSet" format=3 uid="uid://dpds0uwbn78"]
 
-[ext_resource type="Texture2D" uid="uid://c826025pe4nv6" path="res://Assets/Tilesets/dungeon_tileset1.png" id="1_8s0j3"]
-[ext_resource type="Texture2D" uid="uid://d1bfcfj5d5wbu" path="res://Assets/Tilesets/dungeon_tileset.png" id="2_a3sqe"]
-[ext_resource type="Texture2D" uid="uid://d3vp38c2i8p5r" path="res://Assets/Tilesets/Hills.png" id="3_dpse1"]
+[ext_resource type="Texture2D" uid="uid://c826025pe4nv6" path="res://assets/tilesets/dungeon_tileset1.png" id="1_8s0j3"]
+[ext_resource type="Texture2D" uid="uid://d1bfcfj5d5wbu" path="res://assets/tilesets/dungeon_tileset.png" id="2_a3sqe"]
+[ext_resource type="Texture2D" uid="uid://d3vp38c2i8p5r" path="res://assets/tilesets/Hills.png" id="3_dpse1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2vkw7"]
 texture = ExtResource("1_8s0j3")

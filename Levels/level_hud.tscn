@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://j6xdeyco6c2m"]
 
-[ext_resource type="Script" uid="uid://b8fgkvldp8jo0" path="res://Levels/level_hud.gd" id="1_7cb0a"]
+[ext_resource type="Script" uid="uid://b8fgkvldp8jo0" path="res://levels/level_hud.gd" id="1_7cb0a"]
 
 [node name="LevelHud" type="CanvasLayer" unique_id=56372237]
 script = ExtResource("1_7cb0a")

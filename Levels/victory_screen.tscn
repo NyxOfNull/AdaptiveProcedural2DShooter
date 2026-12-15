@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cd2nklvk2dh2d"]
 
-[ext_resource type="Script" uid="uid://bec4mxw35u1jb" path="res://Levels/victory_screen.gd" id="1_3ygac"]
+[ext_resource type="Script" uid="uid://bec4mxw35u1jb" path="res://levels/victory_screen.gd" id="1_3ygac"]
 
 [node name="VictoryScreen" type="CanvasLayer" unique_id=375250480]
 script = ExtResource("1_3ygac")

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dolakeupuk630" path="res://player/player.gd" id="1_oul6g"]
 [ext_resource type="Texture2D" uid="uid://cvdh13sdp66rg" path="res://player/Player.png" id="2_g1dw6"]
 [ext_resource type="PackedScene" uid="uid://bfl4deysqaufc" path="res://weapons/sword/sword.tscn" id="2_qjkh3"]
-[ext_resource type="Script" uid="uid://bgtavmgrexqlw" path="res://Scripts/camera.gd" id="2_rkbax"]
+[ext_resource type="Script" uid="uid://bgtavmgrexqlw" path="res://scripts/camera.gd" id="2_rkbax"]
 [ext_resource type="PackedScene" uid="uid://cvy1m7dpcgmid" path="res://enemies/target_dummy.tscn" id="3_g6k8r"]
 [ext_resource type="Script" uid="uid://cy1mhiivmsr46" path="res://components/health.gd" id="4_yw30f"]
 [ext_resource type="Script" uid="uid://d22qh7asusvos" path="res://components/inventory.gd" id="9_hg6s5"]
@@ -11,10 +11,10 @@
 [ext_resource type="Resource" uid="uid://bxsnds0x5qwen" path="res://items/sword_item.tres" id="11_kb6p2"]
 [ext_resource type="Resource" uid="uid://bx5r0sra7ko8r" path="res://items/shotgun_item.tres" id="12_wodsf"]
 [ext_resource type="Resource" uid="uid://b07ymc5d78xdk" path="res://items/pistol_item.tres" id="13_32hag"]
-[ext_resource type="PackedScene" uid="uid://tg0r1jmjwmp6" path="res://UI/inventory_screen.tscn" id="13_yllr7"]
-[ext_resource type="PackedScene" uid="uid://bq1wi42k3seho" path="res://UI/hotbar.tscn" id="14_kb6p2"]
-[ext_resource type="PackedScene" uid="uid://crbb6figntrhn" path="res://UI/health_bar.tscn" id="14_wodsf"]
-[ext_resource type="PackedScene" uid="uid://c64d0jji3we0b" path="res://UI/game_over_screen.tscn" id="15_32hag"]
+[ext_resource type="PackedScene" uid="uid://tg0r1jmjwmp6" path="res://ui/inventory_screen.tscn" id="13_yllr7"]
+[ext_resource type="PackedScene" uid="uid://bq1wi42k3seho" path="res://ui/hotbar.tscn" id="14_kb6p2"]
+[ext_resource type="PackedScene" uid="uid://crbb6figntrhn" path="res://ui/health_bar.tscn" id="14_wodsf"]
+[ext_resource type="PackedScene" uid="uid://c64d0jji3we0b" path="res://ui/game_over_screen.tscn" id="15_32hag"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjxoa"]
 atlas = ExtResource("2_g1dw6")
