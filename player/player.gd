@@ -56,6 +56,7 @@ var _dash_vec := Vector2.ZERO
 
 func _ready() -> void:
 	dungeon = get_parent()
+	add_to_group("player")
 	has_dungeon = dungeon != null and dungeon.has_signal("dungeon_generated")
 	z_index = 1                                          # above tiles and start/exit markers
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING   # top-down movement

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://807vqn5b5k5m"]
+
+[ext_resource type="Script" uid="uid://83tpms1k5pfm" path="res://pickups/pickup.gd" id="1_0ketk"]
+[ext_resource type="Texture2D" uid="uid://cubcxw3n6w7a2" path="res://Assets/bullet.png" id="2_i5kuo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_py7os"]
+radius = 8.0
+
+[node name="Pickup" type="Area2D" unique_id=1291108337]
+script = ExtResource("1_0ketk")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1359946135]
+texture = ExtResource("2_i5kuo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1206874445]
+shape = SubResource("CircleShape2D_py7os")
