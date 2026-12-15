@@ -66,7 +66,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if not debug_keys or key == null or not key.pressed or key.echo:
+	if not debug_keys or not Dev.enabled() or key == null or not key.pressed or key.echo:
 		return
 	if key.keycode == KEY_N:
 		_on_portal_entered()
@@ -90,7 +90,7 @@ func _begin_run(first: bool) -> void:
 	if first and RunSettings.run_seed != 0:
 		chosen = RunSettings.run_seed            # a seed typed in the main menu wins
 	current_run_seed = chosen if chosen != 0 else _random_seed()
-	level = clampi(debug_start_level, 1, total_levels) if first else 1
+	level = clampi(debug_start_level, 1, total_levels) if (first and Dev.enabled()) else 1
 	_apply_level_config()
 	print("[Run] run seed %d, starting at level %d" % [current_run_seed, level])
 	if first:

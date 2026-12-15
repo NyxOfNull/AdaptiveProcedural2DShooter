@@ -10,10 +10,11 @@ config_version=5
 
 [application]
 
-config/name="Procedural Generation"
+config/name="Adaptive Procedural 2D Dungeon Shooter"
+config/version="0.1"
 run/main_scene="uid://bmjcf8tajtnx2"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://assets/icon.svg"
+config/icon="uid://1q6hi7pexph4"
 
 [display]
 

@@ -327,6 +327,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key == null or not key.pressed or key.echo:
 		return
+	if not Dev.enabled():
+		return
 
 	match key.keycode:
 		KEY_R:
@@ -355,7 +357,7 @@ func _create_hud() -> void:
 	hud = PanelContainer.new()
 	
 	hud.position = Vector2(8, 8)
-	hud.visible = show_hud
+	hud.visible = show_hud and Dev.enabled()
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0, 0, 0, 0.62)
 	style.set_content_margin_all(8)

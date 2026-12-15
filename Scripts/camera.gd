@@ -54,7 +54,7 @@ func _find_dungeon() -> Node:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key != null and key.pressed and not key.echo and key.keycode == overview_key:
+	if key != null and key.pressed and not key.echo and key.keycode == overview_key and Dev.enabled():
 		_set_overview(not _overview)
 
 

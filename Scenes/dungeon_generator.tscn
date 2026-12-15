@@ -20,13 +20,10 @@
 
 [node name="DungeonGenerator" type="Node2D" unique_id=1014127506 node_paths=PackedStringArray("floor_layer", "wall_layer")]
 script = ExtResource("1_7ql10")
-dungeon_width = 160
-dungeon_height = 100
-room_count = 16
-min_room_size = 12
-max_room_size = 24
-room_spacing = 12
-extra_connection_chance = 0.7
+dungeon_width = 100
+dungeon_height = 50
+min_room_size = 6
+max_room_size = 15
 floor_layer = NodePath("FloorLayer")
 wall_layer = NodePath("WallLayer")
 use_wall_variants = true

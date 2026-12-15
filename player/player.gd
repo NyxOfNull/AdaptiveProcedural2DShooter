@@ -319,6 +319,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		inventory.select(number)
 		return
 
+
+	if not Dev.enabled():
+		return
+
 	# TEMPORARY debug keys: K = take damage, J = heal, T = spawn a target dummy,
 	# X = remove the selected item, Z = give the first starting item back.
 	if key.keycode == KEY_K and health != null:
