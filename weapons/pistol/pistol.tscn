@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://dptstiqn625p3"]
 
 [ext_resource type="Script" uid="uid://cneu8xynnfjkh" path="res://weapons/ranged_weapon.gd" id="1_nosnq"]
-[ext_resource type="PackedScene" uid="uid://cmvtdlna1t6hu" path="res://weapons/projectile.tscn" id="2_duhoc"]
+[ext_resource type="PackedScene" uid="uid://cmvtdlna1t6hu" path="res://weapons/pistol/projectile/projectile.tscn" id="2_duhoc"]
 [ext_resource type="Texture2D" uid="uid://ccsojeiip0txe" path="res://weapons/pistol/pistol.png" id="2_og3ej"]
 [ext_resource type="Script" uid="uid://dp3lgysq2iai8" path="res://weapons/weapon_level.gd" id="4_duhoc"]
+[ext_resource type="Texture2D" uid="uid://l1jbbkmthdnc" path="res://weapons/pistol/art/pistol_lv1.png" id="5_ie44i"]
+[ext_resource type="PackedScene" uid="uid://ojy0sr2v1wrw" path="res://weapons/pistol/projectile/projectile_lv2.tscn" id="5_kemvq"]
+[ext_resource type="Texture2D" uid="uid://ca0v8vassi1t4" path="res://weapons/pistol/art/pistol_lv2.png" id="5_v4702"]
+[ext_resource type="Texture2D" uid="uid://cbds8on0iq1m5" path="res://weapons/pistol/art/pistol_lv3.png" id="6_hip5h"]
+[ext_resource type="PackedScene" uid="uid://bve33cc1mo1bj" path="res://weapons/pistol/projectile/projectile_lv3.tscn" id="7_ygft1"]
 
 [sub_resource type="Resource" id="Resource_duhoc"]
 script = ExtResource("4_duhoc")
@@ -11,6 +16,7 @@ xp_to_next = 8
 damage = 8.0
 cooldown = 0.25
 spread_degrees = 2.0
+projectile_scene = ExtResource("2_duhoc")
 metadata/_custom_type_script = "uid://dp3lgysq2iai8"
 
 [sub_resource type="Resource" id="Resource_ie44i"]
@@ -19,16 +25,20 @@ xp_to_next = 12
 damage = 12.0
 cooldown = 0.15
 spread_degrees = 1.5
+projectile_scene = ExtResource("5_kemvq")
+weapon_texture = ExtResource("5_v4702")
 metadata/_custom_type_script = "uid://dp3lgysq2iai8"
 
 [sub_resource type="Resource" id="Resource_r7pee"]
 script = ExtResource("4_duhoc")
 damage = 15.0
 cooldown = 0.02
-projectile_count = 2
+projectile_count = 3
+projectile_scene = ExtResource("7_ygft1")
+weapon_texture = ExtResource("6_hip5h")
 metadata/_custom_type_script = "uid://dp3lgysq2iai8"
 
-[node name="Pistol" type="Node2D" unique_id=190639479]
+[node name="Pistol" type="Node2D" unique_id=190639479 node_paths=PackedStringArray("visual")]
 script = ExtResource("1_nosnq")
 projectile_scene = ExtResource("2_duhoc")
 spread_degrees = 5.0
@@ -40,9 +50,8 @@ animation_name = ""
 attack_duration = 0.0
 faces_cursor = true
 levels = Array[ExtResource("4_duhoc")]([SubResource("Resource_duhoc"), SubResource("Resource_ie44i"), SubResource("Resource_r7pee")])
+visual = NodePath("Visual")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1167452829]
-texture = ExtResource("2_og3ej")
-
-[node name="Marker2D" type="Marker2D" parent="." unique_id=818207603]
-position = Vector2(7, 0)
+[node name="Visual" type="Sprite2D" parent="." unique_id=1536905072]
+texture = ExtResource("5_ie44i")
+hframes = 3

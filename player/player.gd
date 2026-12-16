@@ -442,3 +442,15 @@ func _on_weapon_leveled_up(new_level: int) -> void:
 	print("[Player] weapon level %d" % new_level)
 	sprite.modulate = Color(0.5, 1.0, 1.0)
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.4)
+
+
+## The 4-way facing as a unit vector (weapons use it to pick their art).
+func get_facing_vector() -> Vector2:
+	match facing:
+		Facing.DOWN:
+			return Vector2.DOWN
+		Facing.UP:
+			return Vector2.UP
+		Facing.LEFT:
+			return Vector2.LEFT
+	return Vector2.RIGHT

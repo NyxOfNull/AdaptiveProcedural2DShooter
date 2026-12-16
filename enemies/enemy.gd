@@ -55,7 +55,7 @@ var _winding_up := false
 var _face := Vector2.DOWN
 var _face_left := false
 var _anim_lock := 0.0                       # while > 0, hurt / attack animations are not interrupted
-
+var _attack_dir := Vector2.RIGHT
 
 func _ready() -> void:
 	add_to_group("enemies")
@@ -165,10 +165,9 @@ func _try_attack() -> void:
 	_winding_up = true
 	_attack_cd = attack_cooldown
 	_face_toward(target)
-	if attack_area != null:
-		attack_area.rotation = _face.angle()   # the zone is drawn pointing right; turn it toward the player
+	_orient_attack_area()
 	_play("attack", true)
-	var delay := _attack_delay()
+	var delay := maxf(_attack_delay(), 0.04)   # at least one physics step, so the zone has moved
 	if windup_flash:
 		sprite.modulate = Color(1.0, 0.9, 0.4)
 	await get_tree().create_timer(delay).timeout
@@ -185,6 +184,22 @@ func _try_attack() -> void:
 			await get_tree().create_timer(rest).timeout
 	_winding_up = false
 
+
+# Snaps the facing to up / down / left / right (the same views the animations use)
+# and turns the AttackArea to match.
+func _orient_attack_area() -> void:
+	if absf(_face.y) > absf(_face.x):
+		_attack_dir = Vector2(0.0, signf(_face.y))
+	else:
+		_attack_dir = Vector2(signf(_face.x), 0.0)
+	if attack_area == null:
+		return
+	attack_area.scale = Vector2.ONE
+	attack_area.rotation = 0.0
+	if _attack_dir.x < 0.0:
+		attack_area.scale = Vector2(-1.0, 1.0)         # mirror: a vertical offset stays unchanged
+	elif _attack_dir.y != 0.0:
+		attack_area.rotation = _attack_dir.angle()     # +90 degrees = down, -90 = up
 
 ## Override in subclasses (RangedEnemy shoots, ChargerEnemy charges).
 func _perform_attack(t: Node2D) -> void:

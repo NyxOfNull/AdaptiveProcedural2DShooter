@@ -435,9 +435,7 @@ attack_windup = 0.0
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1996367331]
 position = Vector2(0, -18.435)
 sprite_frames = SubResource("SpriteFrames_py7os")
-animation = &"attack"
-frame = 11
-frame_progress = 1.0
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1510057908]
 position = Vector2(0, -8)
@@ -450,7 +448,7 @@ invulnerability_time = 0.0
 metadata/_custom_type_script = "uid://cy1mhiivmsr46"
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=1059201195]
-position = Vector2(21.795, -7.59)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=522159329]
+position = Vector2(21.795, -7.59)
 shape = SubResource("RectangleShape2D_py7os")
