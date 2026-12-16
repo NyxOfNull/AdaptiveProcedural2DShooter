@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://boqcgsqiwu8d3" path="res://levels/exit_portal.tscn" id="14_hwp8f"]
 [ext_resource type="Resource" uid="uid://cf03o1muhm74b" path="res://enemies/entries/charger.tres" id="14_w6ds6"]
 [ext_resource type="PackedScene" uid="uid://j6xdeyco6c2m" path="res://levels/level_hud.tscn" id="15_80qpe"]
+[ext_resource type="PackedScene" uid="uid://cb4gv1oeon1dw" path="res://pickups/xp_orb.tscn" id="15_gaitn"]
 [ext_resource type="PackedScene" uid="uid://cd2nklvk2dh2d" path="res://levels/victory_screen.tscn" id="16_d6s3k"]
 [ext_resource type="PackedScene" uid="uid://hy83wg4mhdbs" path="res://ui/pause_menu.tscn" id="17_353x0"]
 
@@ -49,6 +50,7 @@ script = ExtResource("10_ql4k2")
 [node name="EnemySpawner" type="Node2D" parent="." unique_id=2052546319]
 script = ExtResource("11_fp3tb")
 enemy_pool = Array[ExtResource("12_1v52o")]([ExtResource("13_gaitn"), ExtResource("14_w6ds6")])
+xp_orb_scene = ExtResource("15_gaitn")
 
 [node name="LevelManager" type="Node" parent="." unique_id=761745701]
 script = ExtResource("13_d2yoa")

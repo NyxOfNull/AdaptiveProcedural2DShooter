@@ -3,6 +3,7 @@ extends CharacterBody2D
 ## Must be a direct child of the dungeon generator node (it spawns in the start room).
 
 signal room_changed(room_id: int)   # -1 = not inside a room (corridor / doorway)
+signal weapon_equipped(weapon: Weapon)
 
 enum Facing { DOWN, UP, LEFT, RIGHT }
 
@@ -337,24 +338,27 @@ func _unhandled_input(event: InputEvent) -> void:
 		inventory.remove_item(inventory.selected)
 	elif key.keycode == KEY_Z and inventory != null and not inventory.starting_items.is_empty():
 		inventory.add_item(inventory.starting_items[0])
+	elif key.keycode == KEY_V:
+		add_xp(5)                            # TEMPORARY: V = +5 XP to the held weapon
 
 
 # ---------------------------------------------------------------- weapons
 
-func equip_weapon(scene: PackedScene) -> void:
+func equip_weapon(scene: PackedScene, start_xp: int = 0) -> void:
 	if current_weapon != null:
 		current_weapon.queue_free()
 		current_weapon = null
-	if scene == null:
-		return
-	var weapon := scene.instantiate() as Weapon
-	if weapon == null:
-		push_error("[Player] That scene's root does not extend Weapon.")
-		return
-	weapon_holder.add_child(weapon)
-	weapon.owner_player = self
-	current_weapon = weapon
-
+	if scene != null:
+		var weapon := scene.instantiate() as Weapon
+		if weapon == null:
+			push_error("[Player] That scene's root does not extend Weapon.")
+		else:
+			weapon_holder.add_child(weapon)
+			weapon.owner_player = self
+			weapon.leveled_up.connect(_on_weapon_leveled_up)
+			weapon.set_xp(start_xp)
+			current_weapon = weapon
+	weapon_equipped.emit(current_weapon)
 
 func _face_direction(dir: Vector2) -> void:
 	if dir.x > 0.0:
@@ -414,4 +418,27 @@ func _equip_selected() -> void:
 		_equip_after_attack = true          # never swap a weapon in the middle of a swing
 		return
 	var item := inventory.get_selected_item()
-	equip_weapon(item.weapon_scene if item != null else null)
+	if item == null:
+		equip_weapon(null)
+	else:
+		equip_weapon(item.weapon_scene, inventory.get_xp(item))
+
+
+# ---------------------------------------------------------------- XP
+
+## XP goes to the weapon you are holding (only weapons that have levels).
+func add_xp(amount: int) -> void:
+	if dead or inventory == null or current_weapon == null or current_weapon.levels.is_empty():
+		return
+	var item := inventory.get_selected_item()
+	if item == null:
+		return
+	var total := mini(inventory.get_xp(item) + amount, current_weapon.max_xp())
+	inventory.set_xp(item, total)
+	current_weapon.set_xp(total, true)
+
+
+func _on_weapon_leveled_up(new_level: int) -> void:
+	print("[Player] weapon level %d" % new_level)
+	sprite.modulate = Color(0.5, 1.0, 1.0)
+	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.4)

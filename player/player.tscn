@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://bq1wi42k3seho" path="res://ui/hotbar.tscn" id="14_kb6p2"]
 [ext_resource type="PackedScene" uid="uid://crbb6figntrhn" path="res://ui/health_bar.tscn" id="14_wodsf"]
 [ext_resource type="PackedScene" uid="uid://c64d0jji3we0b" path="res://ui/game_over_screen.tscn" id="15_32hag"]
+[ext_resource type="PackedScene" uid="uid://07cujwqcvq0f" path="res://ui/weapon_hud.tscn" id="16_32hag"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjxoa"]
 atlas = ExtResource("2_g1dw6")
@@ -475,3 +476,5 @@ health = NodePath("../Health")
 
 [node name="GameOverScreen" parent="." unique_id=375250480 node_paths=PackedStringArray("health") instance=ExtResource("15_32hag")]
 health = NodePath("../Health")
+
+[node name="WeaponHud" parent="." unique_id=430687448 instance=ExtResource("16_32hag")]

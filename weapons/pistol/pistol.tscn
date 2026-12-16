@@ -3,6 +3,30 @@
 [ext_resource type="Script" uid="uid://cneu8xynnfjkh" path="res://weapons/ranged_weapon.gd" id="1_nosnq"]
 [ext_resource type="PackedScene" uid="uid://cmvtdlna1t6hu" path="res://weapons/projectile.tscn" id="2_duhoc"]
 [ext_resource type="Texture2D" uid="uid://ccsojeiip0txe" path="res://weapons/pistol/pistol.png" id="2_og3ej"]
+[ext_resource type="Script" uid="uid://dp3lgysq2iai8" path="res://weapons/weapon_level.gd" id="4_duhoc"]
+
+[sub_resource type="Resource" id="Resource_duhoc"]
+script = ExtResource("4_duhoc")
+xp_to_next = 8
+damage = 8.0
+cooldown = 0.25
+spread_degrees = 2.0
+metadata/_custom_type_script = "uid://dp3lgysq2iai8"
+
+[sub_resource type="Resource" id="Resource_ie44i"]
+script = ExtResource("4_duhoc")
+xp_to_next = 12
+damage = 12.0
+cooldown = 0.15
+spread_degrees = 1.5
+metadata/_custom_type_script = "uid://dp3lgysq2iai8"
+
+[sub_resource type="Resource" id="Resource_r7pee"]
+script = ExtResource("4_duhoc")
+damage = 15.0
+cooldown = 0.02
+projectile_count = 2
+metadata/_custom_type_script = "uid://dp3lgysq2iai8"
 
 [node name="Pistol" type="Node2D" unique_id=190639479]
 script = ExtResource("1_nosnq")
@@ -15,6 +39,7 @@ cooldown = 0.25
 animation_name = ""
 attack_duration = 0.0
 faces_cursor = true
+levels = Array[ExtResource("4_duhoc")]([SubResource("Resource_duhoc"), SubResource("Resource_ie44i"), SubResource("Resource_r7pee")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1167452829]
 texture = ExtResource("2_og3ej")

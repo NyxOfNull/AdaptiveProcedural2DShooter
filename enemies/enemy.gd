@@ -8,11 +8,26 @@ signal died
 
 enum State { IDLE, CHASE, DEAD }
 
+const MAX_ORBS := 6
+
 @export_group("Movement")
 @export var move_speed: float = 55.0
 @export var detect_range: float = 160.0     # pixels; needs a clear line of sight
 @export var lose_range: float = 300.0       # gives up when the player is farther than this
 @export var repath_interval: float = 0.35
+
+@export_group("Attack timing")
+## Frame of the attack animation (numbered from 0, as in the SpriteFrames panel) where the hit lands.
+## -1 = ignore frames and use Attack Windup (seconds) instead.
+@export var attack_hit_frame: int = -1
+## Stay still until the attack animation has finished.
+@export var finish_animation: bool = true
+## Yellow warning flash while winding up (turn it off for animated attacks).
+@export var windup_flash: bool = true
+
+@export_group("Rewards")
+@export var xp_drop: int = 3
+@export var xp_orb_scene: PackedScene       # the spawner fills this in if it is empty
 
 @export_group("Attack")
 @export var attack_range: float = 14.0      # melee ~14; ranged enemies use ~130
@@ -26,6 +41,7 @@ enum State { IDLE, CHASE, DEAD }
 
 @onready var sprite: Node2D = $Sprite
 @onready var health: Health = $Health
+@onready var attack_area: Area2D = get_node_or_null("AttackArea")
 
 var state: State = State.IDLE
 var target: Node2D
@@ -43,6 +59,10 @@ var _anim_lock := 0.0                       # while > 0, hurt / attack animation
 
 func _ready() -> void:
 	add_to_group("enemies")
+	if attack_area != null:
+		attack_area.collision_layer = 0
+		attack_area.collision_mask = 2       # only looks for the player
+		attack_area.monitoring = true
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	collision_layer = 4                      # layer 3 = enemies
 	collision_mask = 1 | 2                   # collides with walls (1) and the player (2)
@@ -145,24 +165,38 @@ func _try_attack() -> void:
 	_winding_up = true
 	_attack_cd = attack_cooldown
 	_face_toward(target)
+	if attack_area != null:
+		attack_area.rotation = _face.angle()   # the zone is drawn pointing right; turn it toward the player
 	_play("attack", true)
-	sprite.modulate = Color(1.0, 0.9, 0.4)   # warning flash
-	await get_tree().create_timer(attack_windup).timeout
-	_winding_up = false
+	var delay := _attack_delay()
+	if windup_flash:
+		sprite.modulate = Color(1.0, 0.9, 0.4)
+	await get_tree().create_timer(delay).timeout
 	if state == State.DEAD or not is_inside_tree():
 		return
-	sprite.modulate = Color.WHITE
+	if windup_flash:
+		sprite.modulate = Color.WHITE
 	var t := _find_target()
 	if t != null:
 		_perform_attack(t)
+	if finish_animation:
+		var rest := _attack_anim_length() - delay
+		if rest > 0.0:
+			await get_tree().create_timer(rest).timeout
+	_winding_up = false
 
 
-## Override this in subclasses (RangedEnemy shoots, ChargerEnemy charges).
+## Override in subclasses (RangedEnemy shoots, ChargerEnemy charges).
 func _perform_attack(t: Node2D) -> void:
+	if attack_area != null:
+		for body in attack_area.get_overlapping_bodies():
+			if body.is_in_group("player"):
+				_hurt(body)
+				return
+		return                               # nobody inside the hit zone: the attack missed
 	if global_position.distance_to(t.global_position) > attack_range + 8.0:
-		return                               # the player stepped away during the windup
+		return                               # no AttackArea: simple distance check
 	_hurt(t)
-
 
 ## Deals attack_damage to anything with a Health child.
 func _hurt(t: Node2D) -> void:
@@ -179,7 +213,8 @@ func _on_damaged(_amount: float, _source: Node) -> void:
 		state = State.CHASE                  # being shot wakes the enemy up
 	sprite.modulate = Color(1.0, 0.4, 0.4)
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.15)
-	_play("hurt", true)
+	if not _winding_up:
+		_play("hurt", true)                  # a hit never interrupts an attack animation
 
 
 func _on_died() -> void:
@@ -188,6 +223,7 @@ func _on_died() -> void:
 	set_deferred("collision_layer", 0)
 	set_deferred("collision_mask", 0)
 	died.emit()
+	_drop_xp()
 	var wait := 0.0
 	if anim != null and anim.sprite_frames != null:
 		var death_name := _resolve_anim("death")
@@ -278,3 +314,41 @@ func _face_toward(t: Node2D) -> void:
 	_face = dir.normalized()
 	if absf(_face.x) > 0.1:
 		_face_left = _face.x < 0.0
+
+
+# Seconds from the start of the attack to the hit: the hit frame's start time, or Attack Windup.
+func _attack_delay() -> float:
+	if attack_hit_frame >= 0 and anim != null and anim.sprite_frames != null:
+		var anim_name := _resolve_anim("attack")
+		if anim_name != "":
+			var frames := anim.sprite_frames
+			var fps := frames.get_animation_speed(anim_name) * maxf(anim.speed_scale, 0.01)
+			if fps > 0.0:
+				var t := 0.0
+				for i in range(mini(attack_hit_frame, frames.get_frame_count(anim_name))):
+					t += frames.get_frame_duration(anim_name, i)
+				return t / fps
+	return attack_windup
+
+
+func _attack_anim_length() -> float:
+	if anim == null or anim.sprite_frames == null:
+		return 0.0
+	var anim_name := _resolve_anim("attack")
+	return _anim_duration(anim_name) if anim_name != "" else 0.0
+
+
+func _drop_xp() -> void:
+	if xp_orb_scene == null or xp_drop <= 0:
+		return
+	var count := mini(xp_drop, MAX_ORBS)
+	var base := floori(float(xp_drop) / count)
+	var extra := xp_drop - base * count
+	for i in range(count):
+		var orb := xp_orb_scene.instantiate() as XpOrb
+		if orb == null:
+			push_error("[Enemy] The XP orb scene's root must use xp_orb.gd.")
+			return
+		orb.value = base + (1 if i < extra else 0)
+		orb.position = position
+		get_parent().add_child.call_deferred(orb)

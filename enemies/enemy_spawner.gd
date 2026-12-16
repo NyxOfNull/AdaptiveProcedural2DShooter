@@ -8,6 +8,7 @@ extends Node2D
 @export_range(0, 6) var min_per_room: int = 1
 @export_range(0, 6) var max_per_room: int = 2
 @export var skip_start_room: bool = true
+@export var xp_orb_scene: PackedScene
 
 var dungeon: Node
 
@@ -65,6 +66,8 @@ func _spawn() -> void:
 				return
 			enemy.position = (Vector2(cell) + Vector2(0.5, 0.5)) * float(dungeon.tile_size)
 			add_child(enemy)
+			if enemy.xp_orb_scene == null:
+				enemy.xp_orb_scene = xp_orb_scene
 			if manager != null:
 				manager.scale_enemy(enemy)
 

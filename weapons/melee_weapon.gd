@@ -47,3 +47,9 @@ func _apply_hits() -> void:
 		if health != null:
 			_already_hit.append(body)
 			health.take_damage(damage, owner_player)
+
+func _apply_level_data(data: WeaponLevel) -> void:
+	super(data)
+	reach = data.reach
+	if hitbox != null:
+		hitbox.scale = data.hitbox_scale

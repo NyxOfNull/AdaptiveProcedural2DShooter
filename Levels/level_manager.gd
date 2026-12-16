@@ -81,6 +81,7 @@ func _process(_delta: float) -> void:
 
 ## Starts again from level 1 with a new run seed (used by the game-over screen).
 func start_new_run() -> void:
+	get_tree().call_group("weapon_progress", "reset_progress")
 	get_tree().paused = false
 	_begin_run(false)
 

@@ -6,6 +6,8 @@ extends Node
 signal slot_changed(index: int)
 signal selected_changed(index: int)
 
+var weapon_xp: Dictionary = {}       # ItemData -> total XP (two slots with the same item share progress)
+
 @export var slot_count: int = 15
 @export var hotbar_size: int = 5
 @export var starting_items: Array[ItemData] = []   # empty entries are allowed (they leave a gap)
@@ -15,6 +17,7 @@ var selected: int = 0                # always inside the hotbar
 
 
 func _ready() -> void:
+	add_to_group("weapon_progress")
 	slot_count = maxi(1, slot_count)
 	hotbar_size = clampi(hotbar_size, 1, slot_count)
 	slots.resize(slot_count)
@@ -67,3 +70,16 @@ func swap_slots(a: int, b: int) -> void:
 	slots[b] = temp
 	slot_changed.emit(a)
 	slot_changed.emit(b)
+
+func get_xp(item: ItemData) -> int:
+	return int(weapon_xp.get(item, 0))
+
+
+func set_xp(item: ItemData, total: int) -> void:
+	weapon_xp[item] = total
+
+
+## Called when a new run starts: every weapon goes back to level 1.
+func reset_progress() -> void:
+	weapon_xp.clear()
+	selected_changed.emit(selected)      # makes the player re-equip the weapon at level 1

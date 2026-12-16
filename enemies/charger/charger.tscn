@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bb363f5gvkrkm"]
 
 [ext_resource type="Script" uid="uid://cy1mhiivmsr46" path="res://components/health.gd" id="1_3arvj"]
-[ext_resource type="Script" uid="uid://bd8owynr77c3f" path="res://enemies/charger_enemy.gd" id="1_fj4qk"]
+[ext_resource type="Script" uid="uid://b4c0fg7ynplhv" path="res://enemies/enemy.gd" id="1_fj4qk"]
 [ext_resource type="Texture2D" uid="uid://cgyghegqstjuv" path="res://assets/NightBorne.png" id="2_fj4qk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4vmxj"]
@@ -419,16 +419,25 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_85m4j"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_py7os"]
+size = Vector2(41.5, 45.5)
+
 [node name="Charger" type="CharacterBody2D" unique_id=368894298]
 script = ExtResource("1_fj4qk")
-attack_range = 120.0
-attack_damage = 30.0
-attack_cooldown = 2.265
+move_speed = 70.0
+attack_hit_frame = 9
+windup_flash = false
+xp_drop = 8
+attack_range = 18.44
+attack_cooldown = 2.1
+attack_windup = 0.0
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1996367331]
 position = Vector2(0, -18.435)
 sprite_frames = SubResource("SpriteFrames_py7os")
 animation = &"attack"
+frame = 11
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1510057908]
 position = Vector2(0, -8)
@@ -439,3 +448,9 @@ script = ExtResource("1_3arvj")
 max_health = 150.0
 invulnerability_time = 0.0
 metadata/_custom_type_script = "uid://cy1mhiivmsr46"
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=1059201195]
+position = Vector2(21.795, -7.59)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=522159329]
+shape = SubResource("RectangleShape2D_py7os")

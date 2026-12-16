@@ -10,6 +10,19 @@ extends Weapon
 
 @onready var muzzle: Marker2D = get_node_or_null("Muzzle")
 
+var _base_projectile_scene: PackedScene
+
+
+func _ready() -> void:
+	_base_projectile_scene = projectile_scene
+
+
+func _apply_level_data(data: WeaponLevel) -> void:
+	super(data)
+	projectile_count = data.projectile_count
+	spread_degrees = data.spread_degrees
+	projectile_scene = data.projectile_scene if data.projectile_scene != null else _base_projectile_scene
+
 
 func _process(delta: float) -> void:
 	super(delta)                                     # keeps the cooldown running
@@ -36,3 +49,5 @@ func _perform_attack(_direction: Vector2) -> void:
 			return
 		parent.add_child(bullet)
 		bullet.launch(origin, Vector2.RIGHT.rotated(angle), damage, owner_player)
+		
+		
