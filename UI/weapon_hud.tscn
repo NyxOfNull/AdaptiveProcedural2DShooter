@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://07cujwqcvq0f"]
 
+[ext_resource type="Script" uid="uid://dv3il1sn3b1vo" path="res://ui/weapon_hud.gd" id="1_05mau"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fj4qk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4vmxj"]
 bg_color = Color(0.27310222, 0.8058766, 0.30576572, 1)
 
 [node name="WeaponHud" type="CanvasLayer" unique_id=430687448]
+script = ExtResource("1_05mau")
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=1445968234]
 anchors_preset = 15
