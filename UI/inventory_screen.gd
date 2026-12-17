@@ -41,6 +41,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _set_open(open: bool) -> void:
+	Sfx.play("ui_click")
 	visible = open
 	get_tree().paused = open                      # game stops while the screen is open
 	_picked = -1

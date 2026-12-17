@@ -62,6 +62,7 @@ func _ready() -> void:
 		return
 	dungeon.dungeon_generated.connect(_on_dungeon_generated)
 	_begin_run(true)       # the generator's own _ready creates level 1 right after this
+	Sfx.play_music("music_dungeon")
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -106,6 +107,7 @@ func _on_portal_entered() -> void:
 	if _advancing:
 		return
 	_advancing = true
+	Sfx.play("portal")
 	get_tree().call_group("run_stats", "add_level_clear", level)
 	if level >= total_levels:
 		print("[Run] run won (run seed %d)" % current_run_seed)

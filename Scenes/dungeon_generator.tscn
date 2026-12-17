@@ -23,6 +23,9 @@
 [ext_resource type="PackedScene" uid="uid://hy83wg4mhdbs" path="res://ui/pause_menu.tscn" id="17_353x0"]
 [ext_resource type="Script" uid="uid://bqal8jdtndtsa" path="res://levels/run_stats.gd" id="22_mbg4v"]
 [ext_resource type="PackedScene" uid="uid://bjwpw67phhipi" path="res://ui/score_hud.tscn" id="23_swhr7"]
+[ext_resource type="Script" uid="uid://cos4ejk8abip7" path="res://rooms/room_locker.gd" id="24_2dvlo"]
+[ext_resource type="PackedScene" path="res://rooms/door.tscn" id="25_ql4k2"]
+[ext_resource type="Script" uid="uid://dyl1qcmbeqapv" path="res://props/prop_spawner.gd" id="26_ql4k2"]
 
 [node name="DungeonGenerator" type="Node2D" unique_id=1014127506 node_paths=PackedStringArray("floor_layer", "wall_layer")]
 script = ExtResource("1_7ql10")
@@ -55,12 +58,22 @@ script = ExtResource("11_fp3tb")
 enemy_pool = Array[ExtResource("12_1v52o")]([ExtResource("13_gaitn"), ExtResource("14_w6ds6"), ExtResource("15_w6ds6")])
 xp_orb_scene = ExtResource("15_gaitn")
 
+[node name="RoomLocker" type="Node2D" parent="." unique_id=1963633602]
+script = ExtResource("24_2dvlo")
+door_scene = ExtResource("25_ql4k2")
+
+[node name="PropSpawner" type="Node2D" parent="." unique_id=206793236]
+script = ExtResource("26_ql4k2")
+
 [node name="LevelManager" type="Node" parent="." unique_id=761745701]
 script = ExtResource("13_d2yoa")
 portal_scene = ExtResource("14_hwp8f")
+require_enemies_cleared = true
+heal_fraction = 0.2
 
-[node name="LevelHud" parent="." unique_id=56372237 node_paths=PackedStringArray("manager") instance=ExtResource("15_80qpe")]
+[node name="LevelHud" parent="." unique_id=56372237 node_paths=PackedStringArray("manager", "locker") instance=ExtResource("15_80qpe")]
 manager = NodePath("../LevelManager")
+locker = NodePath("../RoomLocker")
 
 [node name="VictoryScreen" parent="." unique_id=375250480 node_paths=PackedStringArray("manager") instance=ExtResource("16_d6s3k")]
 manager = NodePath("../LevelManager")

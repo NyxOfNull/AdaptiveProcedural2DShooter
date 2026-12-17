@@ -13,6 +13,7 @@ signal progress_changed(level: int, xp_in_level: int, xp_needed: int)   # xp_nee
 ## The player plays attack_<animation_name>_down / _side / _up. Leave EMPTY for no attack animation.
 @export var animation_name: String = "sword"
 @export var attack_duration: float = 0.35
+@export var attack_sound: String = ""
 
 @export_group("Aiming")
 @export var faces_cursor: bool = false
@@ -47,6 +48,7 @@ func try_attack(direction: Vector2, aim: Vector2 = Vector2.ZERO) -> bool:
 	_cooldown_left = cooldown
 	aim_vector = aim.normalized() if aim != Vector2.ZERO else direction
 	attack_started.emit()
+	Sfx.play(attack_sound, -2.0, 0.06)
 	_perform_attack(direction)
 	return true
 

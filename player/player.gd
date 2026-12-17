@@ -59,7 +59,7 @@ func _ready() -> void:
 	dungeon = get_parent()
 	add_to_group("player")
 	has_dungeon = dungeon != null and dungeon.has_signal("dungeon_generated")
-	z_index = 1                                          # above tiles and start/exit markers
+	z_index = Prop.Z_BASE + int(global_position.y)            # above tiles and start/exit markers
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING   # top-down movement
 	collision_layer = 2                                  # the player lives on layer 2
 	collision_mask =  1 | 4                                  # and collides with layer 1 (walls)
@@ -147,6 +147,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		if not typing and Input.is_action_just_pressed("dash") and _dash_cd <= 0.0 and dir != Vector2.ZERO:
 			_dash_vec = dir.normalized()
+			Sfx.play("dash", -4.0)
 			if health != null:
 				health.set_invulnerable(dash_time + 0.05)
 			_dash_left = dash_time
@@ -158,6 +159,7 @@ func _physics_process(delta: float) -> void:
 			velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
 
 	move_and_slide()
+	z_index = Prop.Z_BASE + int(global_position.y)
 	if not attacking:
 		if current_weapon != null and current_weapon.faces_cursor:
 			_face_direction(_cardinal(aim_dir))      # guns: face the cursor, not the movement
@@ -275,12 +277,14 @@ func _add_action_if_missing(action: StringName, keys: Array) -> void:
 # ---------------------------------------------------------------- health reactions
 
 func _on_damaged(_amount: float, _source: Node) -> void:
+	Sfx.play("player_hurt")
 	# Flash red, then fade back to normal.
 	sprite.modulate = Color(1.0, 0.35, 0.35)
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.2)
 
 
 func _on_died() -> void:
+	Sfx.play("player_die")
 	dead = true
 	sprite.flip_h = false
 	if sprite.sprite_frames != null and sprite.sprite_frames.has_animation("death"):
@@ -404,6 +408,7 @@ func _cardinal(v: Vector2) -> Vector2:
 # ---------------------------------------------------------------- inventory
 
 func _on_selection_changed(_index: int) -> void:
+	Sfx.play("switch", -4.0)
 	_equip_selected()
 
 
@@ -439,6 +444,7 @@ func add_xp(amount: int) -> void:
 
 
 func _on_weapon_leveled_up(new_level: int) -> void:
+	Sfx.play("level_up")
 	print("[Player] weapon level %d" % new_level)
 	sprite.modulate = Color(0.5, 1.0, 1.0)
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.4)

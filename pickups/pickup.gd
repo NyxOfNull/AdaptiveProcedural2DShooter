@@ -18,6 +18,7 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 	_apply_item()
 	_start_bobbing()
+	add_to_group("pickups")
 
 
 func _apply_item() -> void:
@@ -55,6 +56,7 @@ func _physics_process(_delta: float) -> void:
 		if child is Inventory:
 			if child.add_item(item):
 				print("[Pickup] Picked up ", item.item_name)
+				Sfx.play("pickup")
 				_touching = null
 				queue_free()
 			return

@@ -15,9 +15,11 @@ func _ready() -> void:
 	quit_button.pressed.connect(get_tree().quit)
 	seed_edit.text_submitted.connect(func(_text: String) -> void: _on_play())
 	play_button.grab_focus()
+	Sfx.play_music("music_dungeon")
 
 
 func _on_play() -> void:
+	Sfx.play("ui_click")
 	if game_scene_path == "":
 		push_error("[Menu] Set Game Scene Path in the Inspector.")
 		return

@@ -15,6 +15,7 @@ damage = 6.0
 cooldown = 0.8
 animation_name = ""
 attack_duration = 0.0
+attack_sound = "shotgun"
 faces_cursor = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1167452829]

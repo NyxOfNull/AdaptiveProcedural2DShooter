@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b2ubxb7vasjb8"]
+
+[ext_resource type="Script" uid="uid://bps4iher00ujf" path="res://props/prop.gd" id="1_prop"]
+[ext_resource type="Texture2D" uid="uid://dbtqhovdswafc" path="res://props/art/crate.png" id="2_art"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(14, 8)
+
+[node name="Crate" type="StaticBody2D" unique_id=2028118218]
+script = ExtResource("1_prop")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1814058166]
+position = Vector2(0, -8)
+texture = ExtResource("2_art")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=719198097]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_1")

@@ -48,6 +48,7 @@ damage = 8.0
 cooldown = 0.25
 animation_name = ""
 attack_duration = 0.0
+attack_sound = "shoot"
 faces_cursor = true
 levels = Array[ExtResource("4_duhoc")]([SubResource("Resource_duhoc"), SubResource("Resource_ie44i"), SubResource("Resource_r7pee")])
 visual = NodePath("Visual")

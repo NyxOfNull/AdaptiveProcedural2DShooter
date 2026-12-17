@@ -39,11 +39,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _set_open(open: bool) -> void:
+	Sfx.play("ui_click")
 	visible = open
 	get_tree().paused = open
 
 
 func _on_restart() -> void:
+	Sfx.play("ui_click")
 	_set_open(false)
 	var manager := get_tree().get_first_node_in_group("level_manager")
 	if manager != null:
@@ -51,6 +53,7 @@ func _on_restart() -> void:
 
 
 func _on_menu() -> void:
+	Sfx.play("ui_click")
 	if main_menu_path == "":
 		push_error("[Pause] Set Main Menu Path in the Inspector.")
 		return

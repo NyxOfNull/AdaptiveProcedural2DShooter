@@ -25,6 +25,7 @@ func _exit_tree() -> void:
 
 
 func _on_won(run_seed: int) -> void:
+	Sfx.play("victory")
 	var text := "You cleared all %d levels!\n" % manager.total_levels
 	var stats := get_tree().get_first_node_in_group("run_stats")
 	if stats != null:

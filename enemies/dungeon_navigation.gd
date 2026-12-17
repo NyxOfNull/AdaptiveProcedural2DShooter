@@ -41,3 +41,7 @@ func find_path(from_world: Vector2, to_world: Vector2) -> PackedVector2Array:
 	for i in range(1, ids.size()):           # skip index 0: the cell we're already standing in
 		result.append(dungeon.to_global((Vector2(ids[i]) + Vector2(0.5, 0.5)) * ts))
 	return result
+
+func block_tile(tile: Vector2i) -> void:
+	if grid.region.has_point(tile):
+		grid.set_point_solid(tile, true)

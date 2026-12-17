@@ -31,6 +31,7 @@ func _physics_process(delta: float) -> void:
 	var distance := global_position.distance_to(player.global_position)
 	if distance <= collect_range and _age > 0.1:
 		player.add_xp(value)
+		Sfx.play("xp", -8.0, 0.1)
 		queue_free()
 	elif _age >= delay_before_magnet and distance <= magnet_range and _can_see(player):
 		_speed = minf(_speed + 600.0 * delta, magnet_speed)

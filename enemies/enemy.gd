@@ -42,6 +42,12 @@ const MAX_ORBS := 6
 ## Tick if your art looks LEFT in its side / plain animations. Untick if it looks right (most free assets do).
 @export var art_faces_left: bool = false
 
+@export_group("Sounds")
+## File names in res://audio/sfx (no extension). Empty = silent.
+@export var attack_sound: String = "enemy_attack"
+@export var hurt_sound: String = "enemy_hit"
+@export var die_sound: String = "enemy_die"
+
 @onready var sprite: Node2D = $Sprite
 @onready var health: Health = $Health
 @onready var attack_area: Area2D = get_node_or_null("AttackArea")
@@ -62,6 +68,7 @@ var _attack_dir := Vector2.RIGHT
 
 func _ready() -> void:
 	add_to_group("enemies")
+	z_index = Prop.Z_BASE + int(global_position.y)    # lower on screen = drawn in front
 	if attack_area != null:
 		attack_area.collision_layer = 0
 		attack_area.collision_mask = 2       # only looks for the player
@@ -121,6 +128,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity = _steer_toward(sees) * move_speed
 	move_and_slide()
+	z_index = Prop.Z_BASE + int(global_position.y)    # lower on screen = drawn in front
 	_update_facing()
 	_play("walk" if velocity.length() > 8.0 else "idle", false, "idle")
 
@@ -180,6 +188,7 @@ func _try_attack() -> void:
 		sprite.modulate = Color.WHITE
 	var t := _find_target()
 	if t != null:
+		Sfx.play_at(attack_sound, global_position)
 		_perform_attack(t)
 	if finish_animation:
 		var rest := _attack_anim_length() - delay
@@ -227,6 +236,7 @@ func _hurt(t: Node2D) -> void:
 # ---------------------------------------------------------------- health reactions
 
 func _on_damaged(_amount: float, _source: Node) -> void:
+	Sfx.play_at(hurt_sound, global_position, -2.0, 0.1)
 	if state == State.IDLE:
 		state = State.CHASE                  # being shot wakes the enemy up
 	sprite.modulate = Color(1.0, 0.4, 0.4)
@@ -241,6 +251,7 @@ func _on_died() -> void:
 	set_deferred("collision_layer", 0)
 	set_deferred("collision_mask", 0)
 	died.emit()
+	Sfx.play_at(die_sound, global_position)
 	_drop_xp()
 	_drop_loot()
 	get_tree().call_group("run_stats", "add_kill", score_value)
@@ -383,3 +394,7 @@ func _drop_loot() -> void:
 			var loot := entry.scene.instantiate() as Node2D
 			loot.position = position
 			get_parent().add_child.call_deferred(loot)
+
+func wake() -> void:
+	if state == State.IDLE:
+		state = State.CHASE

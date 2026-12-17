@@ -1,8 +1,10 @@
 extends CanvasLayer
-## AP2DS - Level HUD: "Level N / 20", a banner at the start of each level, and the enemy counter.
-## Nodes with unique names needed: %LevelLabel, %Status, %Banner (all Labels).
+## AP2DS - Level HUD: "Level N / 20", banners (level start, room locked / cleared) and the enemy counter.
+## Nodes with unique names: %LevelLabel, %Status, %Banner (all Labels).
 
 @export var manager: LevelManager
+## Optional: the RoomLocker, so the HUD can announce locked and cleared rooms.
+@export var locker: RoomLocker
 @export var banner_hold: float = 0.8
 @export var banner_fade: float = 0.8
 
@@ -19,13 +21,21 @@ func _ready() -> void:
 	status.text = ""
 	if manager == null:
 		push_error("[LevelHud] Assign the LevelManager in the Inspector.")
-		return
-	manager.level_started.connect(_on_level_started)
+	else:
+		manager.level_started.connect(_on_level_started)
+	if locker != null:
+		locker.room_locked.connect(func(_id: int) -> void: _show_banner("ROOM LOCKED", Color(1.0, 0.5, 0.4)))
+		locker.room_cleared.connect(func(_id: int) -> void: _show_banner("ROOM CLEARED", Color(0.4, 1.0, 0.9)))
 
 
 func _on_level_started(level: int, total: int) -> void:
 	level_label.text = "Level %d / %d" % [level, total]
-	banner.text = "LEVEL %d" % level
+	_show_banner("LEVEL %d" % level, Color.WHITE)
+
+
+func _show_banner(text: String, color: Color) -> void:
+	banner.text = text
+	banner.add_theme_color_override("font_color", color)
 	banner.modulate.a = 1.0
 	if _tween != null:
 		_tween.kill()
@@ -35,9 +45,9 @@ func _on_level_started(level: int, total: int) -> void:
 
 
 func _process(_delta: float) -> void:
-	if manager == null:
-		return
-	if manager.require_enemies_cleared:
+	if locker != null and locker.locked_room >= 0:
+		status.text = "Enemies left: %d" % locker.enemies_left
+	elif manager != null and manager.require_enemies_cleared:
 		var n := manager.enemies_alive()
 		status.text = "Enemies left: %d" % n if n > 0 else "Exit is open"
 	else:

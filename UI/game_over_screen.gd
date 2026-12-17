@@ -51,6 +51,7 @@ func _on_died() -> void:
 	if dungeon != null:
 		text += "Seed: %d" % dungeon.current_seed
 	info.text = text
+	Sfx.play("game_over")
 	visible = true
 
 

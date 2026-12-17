@@ -10,6 +10,7 @@ size = Vector2(20, 16)
 script = ExtResource("1_w1idm")
 weapon_name = "Sword"
 icon = ExtResource("2_304gn")
+attack_sound = "swing"
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1453783009]
 collision_layer = 0

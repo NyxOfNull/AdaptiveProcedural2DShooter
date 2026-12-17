@@ -66,8 +66,10 @@ func _can_collect(player: Node) -> bool:
 func _collect(player: Node) -> void:
 	match kind:
 		Kind.COIN:
+			Sfx.play("coin", -4.0, 0.05)
 			get_tree().call_group("run_stats", "add_coins", value)
 		Kind.HEALTH:
+			Sfx.play("heal")
 			player.health.heal(float(value))
 	queue_free()
 
