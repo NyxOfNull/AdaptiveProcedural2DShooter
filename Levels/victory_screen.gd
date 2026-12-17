@@ -25,7 +25,13 @@ func _exit_tree() -> void:
 
 
 func _on_won(run_seed: int) -> void:
-	info.text = "You cleared all %d levels!\nRun seed: %d" % [manager.total_levels, run_seed]
+	var text := "You cleared all %d levels!\n" % manager.total_levels
+	var stats := get_tree().get_first_node_in_group("run_stats")
+	if stats != null:
+		var new_best: bool = stats.finish_run()
+		text += "Score: %d%s\nCoins: %d    Kills: %d\nBest: %d\n" % [
+			stats.score, "   NEW BEST!" if new_best else "", stats.coins, stats.kills, stats.high_score]
+	info.text = text + "Run seed: %d" % run_seed
 	visible = true
 	get_tree().paused = true
 

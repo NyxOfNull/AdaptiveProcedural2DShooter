@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bjwpw67phhipi"]
+
+[ext_resource type="Script" uid="uid://cqn4u32jjf12n" path="res://ui/score_hud.gd" id="1_2gbhb"]
+
+[node name="ScoreHud" type="CanvasLayer" unique_id=648176267]
+script = ExtResource("1_2gbhb")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=778194341]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Row" type="HBoxContainer" parent="Margin" unique_id=1371776158]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="ScoreLabel" type="Label" parent="Margin/Row" unique_id=1563616252]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Score 0"
+
+[node name="CoinLabel" type="Label" parent="Margin/Row" unique_id=1894976561]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Coins 0"

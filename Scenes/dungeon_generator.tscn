@@ -21,6 +21,8 @@
 [ext_resource type="Resource" uid="uid://c0jyyly5xyf1r" path="res://enemies/entries/archer.tres" id="15_w6ds6"]
 [ext_resource type="PackedScene" uid="uid://cd2nklvk2dh2d" path="res://levels/victory_screen.tscn" id="16_d6s3k"]
 [ext_resource type="PackedScene" uid="uid://hy83wg4mhdbs" path="res://ui/pause_menu.tscn" id="17_353x0"]
+[ext_resource type="Script" uid="uid://bqal8jdtndtsa" path="res://levels/run_stats.gd" id="22_mbg4v"]
+[ext_resource type="PackedScene" uid="uid://bjwpw67phhipi" path="res://ui/score_hud.tscn" id="23_swhr7"]
 
 [node name="DungeonGenerator" type="Node2D" unique_id=1014127506 node_paths=PackedStringArray("floor_layer", "wall_layer")]
 script = ExtResource("1_7ql10")
@@ -64,3 +66,9 @@ manager = NodePath("../LevelManager")
 manager = NodePath("../LevelManager")
 
 [node name="PauseMenu" parent="." unique_id=1549276489 instance=ExtResource("17_353x0")]
+
+[node name="RunStats" type="Node" parent="." unique_id=1737775154]
+script = ExtResource("22_mbg4v")
+
+[node name="ScoreHud" parent="." unique_id=648176267 node_paths=PackedStringArray("stats") instance=ExtResource("23_swhr7")]
+stats = NodePath("../RunStats")

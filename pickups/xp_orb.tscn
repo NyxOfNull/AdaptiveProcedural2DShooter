@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://cb4gv1oeon1dw"]
 
 [ext_resource type="Script" uid="uid://bo4a7blr7a7qx" path="res://pickups/xp_orb.gd" id="1_ejkdh"]
-[ext_resource type="Texture2D" uid="uid://dpn3ka14nvjue" path="res://assets/xpOrb.png" id="2_npp48"]
+[ext_resource type="Texture2D" uid="uid://woyiibvynqth" path="res://pickups/art/xp_orb.png" id="2_ejkdh"]
 
 [node name="XpOrb" type="Node2D" unique_id=1687339125]
 script = ExtResource("1_ejkdh")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1954984132]
-scale = Vector2(0.01, 0.01)
-texture = ExtResource("2_npp48")
+texture = ExtResource("2_ejkdh")

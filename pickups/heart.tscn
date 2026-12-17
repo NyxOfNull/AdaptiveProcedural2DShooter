@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c40wk2yn4tadh"]
+
+[ext_resource type="Script" uid="uid://bc88qf1pqlaro" path="res://pickups/loot_pickup.gd" id="1_ly6vj"]
+[ext_resource type="Texture2D" uid="uid://cai00g00ik5w6" path="res://pickups/art/heart.png" id="2_60j8i"]
+
+[node name="Heart" type="Node2D" unique_id=1644107737]
+script = ExtResource("1_ly6vj")
+kind = 1
+value = 20
+collect_range = 9.0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=635758119]
+texture = ExtResource("2_60j8i")

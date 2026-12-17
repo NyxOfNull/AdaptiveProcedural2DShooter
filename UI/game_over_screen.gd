@@ -42,8 +42,15 @@ func _on_died() -> void:
 	await get_tree().create_timer(show_delay).timeout
 	if not health.is_dead:                   # the player already respawned (for example with R)
 		return
+	var text := ""
+	var stats := get_tree().get_first_node_in_group("run_stats")
+	if stats != null:
+		var new_best: bool = stats.finish_run()
+		text += "Score: %d%s\nCoins: %d    Kills: %d\nBest: %d\n" % [
+			stats.score, "   NEW BEST!" if new_best else "", stats.coins, stats.kills, stats.high_score]
 	if dungeon != null:
-		info.text = "Seed: %d" % dungeon.current_seed
+		text += "Seed: %d" % dungeon.current_seed
+	info.text = text
 	visible = true
 
 

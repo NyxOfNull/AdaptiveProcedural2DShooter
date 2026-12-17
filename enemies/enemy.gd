@@ -28,6 +28,9 @@ const MAX_ORBS := 6
 @export_group("Rewards")
 @export var xp_drop: int = 3
 @export var xp_orb_scene: PackedScene       # the spawner fills this in if it is empty
+@export var score_value: int = 10
+## What this enemy can drop besides XP (coins, hearts ...). Add DropEntry items in the Inspector.
+@export var drops: Array[DropEntry] = []
 
 @export_group("Attack")
 @export var attack_range: float = 14.0      # melee ~14; ranged enemies use ~130
@@ -239,6 +242,8 @@ func _on_died() -> void:
 	set_deferred("collision_mask", 0)
 	died.emit()
 	_drop_xp()
+	_drop_loot()
+	get_tree().call_group("run_stats", "add_kill", score_value)
 	var wait := 0.0
 	if anim != null and anim.sprite_frames != null:
 		var death_name := _resolve_anim("death")
@@ -367,3 +372,14 @@ func _drop_xp() -> void:
 		orb.value = base + (1 if i < extra else 0)
 		orb.position = position
 		get_parent().add_child.call_deferred(orb)
+
+
+func _drop_loot() -> void:
+	for entry in drops:
+		if entry == null or entry.scene == null or randf() > entry.chance:
+			continue
+		var count := randi_range(mini(entry.min_count, entry.max_count), maxi(entry.min_count, entry.max_count))
+		for i in range(count):
+			var loot := entry.scene.instantiate() as Node2D
+			loot.position = position
+			get_parent().add_child.call_deferred(loot)

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dmfoqnprod5ck"]
+
+[ext_resource type="Script" uid="uid://bc88qf1pqlaro" path="res://pickups/loot_pickup.gd" id="1_mbylt"]
+[ext_resource type="Texture2D" uid="uid://b51d1k2blej8d" path="res://pickups/art/coin_spin.png" id="2_4qu25"]
+
+[node name="Coin" type="Node2D" unique_id=1444400357]
+script = ExtResource("1_mbylt")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1976202278]
+texture = ExtResource("2_4qu25")
+hframes = 4

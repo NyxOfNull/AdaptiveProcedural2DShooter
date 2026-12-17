@@ -82,6 +82,7 @@ func _process(_delta: float) -> void:
 ## Starts again from level 1 with a new run seed (used by the game-over screen).
 func start_new_run() -> void:
 	get_tree().call_group("weapon_progress", "reset_progress")
+	get_tree().call_group("run_stats", "reset")
 	get_tree().paused = false
 	_begin_run(false)
 
@@ -105,6 +106,7 @@ func _on_portal_entered() -> void:
 	if _advancing:
 		return
 	_advancing = true
+	get_tree().call_group("run_stats", "add_level_clear", level)
 	if level >= total_levels:
 		print("[Run] run won (run seed %d)" % current_run_seed)
 		run_won.emit(current_run_seed)
