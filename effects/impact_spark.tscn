@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://effects/impact_fx.gd" id="1_fx"]
+[ext_resource type="Texture2D" path="res://effects/art/impact_spark.png" id="2_art"]
+
+[node name="ImpactSpark" type="Node2D"]
+script = ExtResource("1_fx")
+fps = 20.0
+sound = "spark"
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_art")
+hframes = 4

@@ -6,6 +6,12 @@ extends Node
 signal level_started(level: int, total: int)
 signal run_won(run_seed: int)
 
+@export_group("Bosses")
+## A boss appears in the exit room on every Nth level, and always on the final level.
+@export_range(1, 99) var boss_every: int = 5
+## Boss scenes, used in order (the list repeats). Empty = no bosses.
+@export var boss_scenes: Array[PackedScene] = []
+
 @export_group("Run")
 @export_range(1, 99) var total_levels: int = 20
 ## 0 = a new random run seed every run. Any other number replays the same set of dungeons.
@@ -75,8 +81,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(_delta: float) -> void:
 	if is_instance_valid(portal):
-		portal.set_locked(require_enemies_cleared and enemies_alive() > 0)
-
+		portal.set_locked((require_enemies_cleared and enemies_alive() > 0) or boss_alive())
 
 # ---------------------------------------------------------------- run / levels
 
@@ -204,3 +209,23 @@ func _player_health():
 	if player != null and "health" in player:
 		return player.health
 	return null
+
+
+func is_boss_level() -> bool:
+	if boss_scenes.is_empty():
+		return false
+	return level % boss_every == 0 or level == total_levels
+
+
+func boss_for_level() -> PackedScene:
+	if boss_scenes.is_empty():
+		return null
+	var index := maxi(0, ceili(float(level) / boss_every) - 1)
+	return boss_scenes[index % boss_scenes.size()]
+
+
+func boss_alive() -> bool:
+	for b in get_tree().get_nodes_in_group("boss"):
+		if is_instance_valid(b) and not b.is_queued_for_deletion() and b.state != Enemy.State.DEAD:
+			return true
+	return false

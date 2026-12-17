@@ -20,3 +20,4 @@ func _perform_attack(t: Node2D) -> void:
 		return
 	get_parent().add_child(bullet)
 	bullet.launch(origin, Vector2.RIGHT.rotated(aim), attack_damage, self)
+	_sfx(shoot_stream, shoot_sound, "enemy_shoot")

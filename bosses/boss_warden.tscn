@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cjaf80adyq4ue"]
+
+[ext_resource type="Script" uid="uid://bls6mkfvom4hg" path="res://bosses/boss_enemy.gd" id="1_boss"]
+[ext_resource type="Texture2D" uid="uid://bsg1pqjqig5ef" path="res://bosses/art/boss_warden.png" id="2_art"]
+[ext_resource type="Script" uid="uid://cy1mhiivmsr46" path="res://components/health.gd" id="3_health"]
+[ext_resource type="PackedScene" path="res://bosses/boss_bullet.tscn" id="4_bullet"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 13.0
+
+[node name="BossWarden" type="CharacterBody2D" unique_id=330086395]
+script = ExtResource("1_boss")
+default_projectile_scene = ExtResource("4_bullet")
+detect_range = 700.0
+lose_range = 9999.0
+xp_drop = 60
+score_value = 500
+attack_damage = 14.0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=747777489]
+position = Vector2(0, -22)
+texture = ExtResource("2_art")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1565905758]
+position = Vector2(0, -12)
+shape = SubResource("CircleShape2D_1")
+
+[node name="Health" type="Node" parent="." unique_id=369942431]
+script = ExtResource("3_health")
+max_health = 600.0
+invulnerability_time = 0.0

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d4eawgwbyp2uu"]
 
 [ext_resource type="Script" uid="uid://bce32w7dtxher" path="res://weapons/projectile.gd" id="1_h7gb0"]
+[ext_resource type="PackedScene" path="res://effects/impact_fire.tscn" id="2_rmnri"]
 [ext_resource type="Texture2D" uid="uid://bkvtdokvf1pvq" path="res://enemies/fireworm/art/Fire Ball/Move.png" id="2_slja2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rmnri"]
@@ -60,6 +61,7 @@ animations = [{
 collision_mask = 3
 script = ExtResource("1_h7gb0")
 speed = 160.0
+impact_scene = ExtResource("2_rmnri")
 metadata/_custom_type_script = "uid://bce32w7dtxher"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1071658445]

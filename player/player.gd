@@ -50,6 +50,7 @@ var facing: Facing = Facing.DOWN
 var aim_dir: Vector2 = Vector2.DOWN      # toward the mouse (used by weapons later)
 var current_room_id: int = -1
 
+var _dash_buffer := 0.0
 var _dash_left := 0.0
 var _dash_cd := 0.0
 var _dash_vec := Vector2.ZERO
@@ -141,23 +142,18 @@ func _physics_process(delta: float) -> void:
 	var speed := max_speed * (attack_move_multiplier if attacking else 1.0)
 	_dash_cd = maxf(0.0, _dash_cd - delta)
 
+	_dash_buffer = maxf(0.0, _dash_buffer - delta)
 	if _dash_left > 0.0:
 		_dash_left -= delta
 		velocity = _dash_vec * dash_speed
+	elif _dash_buffer > 0.0 and _dash_cd <= 0.0 and not typing:
+		_start_dash(dir if dir != Vector2.ZERO else get_facing_vector())
+	elif dir != Vector2.ZERO:
+		velocity = velocity.move_toward(dir * speed, acceleration * delta)
 	else:
-		if not typing and Input.is_action_just_pressed("dash") and _dash_cd <= 0.0 and dir != Vector2.ZERO:
-			_dash_vec = dir.normalized()
-			Sfx.play("dash", -4.0)
-			if health != null:
-				health.set_invulnerable(dash_time + 0.05)
-			_dash_left = dash_time
-			_dash_cd = dash_cooldown
-			velocity = _dash_vec * dash_speed
-		elif dir != Vector2.ZERO:
-			velocity = velocity.move_toward(dir * speed, acceleration * delta)
-		else:
-			velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
-
+		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
+	
+	
 	move_and_slide()
 	z_index = Prop.Z_BASE + int(global_position.y)
 	if not attacking:
@@ -255,13 +251,19 @@ func _ensure_input_actions() -> void:
 	_add_action_if_missing("move_right", [KEY_D, KEY_RIGHT])
 	_add_action_if_missing("move_up", [KEY_W, KEY_UP])
 	_add_action_if_missing("move_down", [KEY_S, KEY_DOWN])
-	_add_action_if_missing("dash", [KEY_SPACE])
+	_add_action_if_missing("dash", [KEY_SPACE, KEY_SHIFT])
 	
 	if not InputMap.has_action("attack"):
 		InputMap.add_action("attack")
 		var click := InputEventMouseButton.new()
 		click.button_index = MOUSE_BUTTON_LEFT
 		InputMap.action_add_event("attack", click)
+
+	if InputMap.action_get_events("dash").is_empty():      # repairs an empty "dash" action
+		for k in [KEY_SPACE, KEY_SHIFT]:
+			var e := InputEventKey.new()
+			e.physical_keycode = k
+			InputMap.action_add_event("dash", e)
 
 
 func _add_action_if_missing(action: StringName, keys: Array) -> void:
@@ -297,6 +299,10 @@ func _on_health_changed(current: float, maximum: float) -> void:
 
 # TEMPORARY debug keys for testing: K = take 10 damage, J = heal 10. Remove later.
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("dash"):
+		_dash_buffer = 0.15
+		print("[Dash] key received, cooldown left %.2f" % _dash_cd)   # TEMPORARY: remove once dash works
+		return
 	if event.is_action_pressed("attack"):
 		attack_held = true
 		_try_attack()
@@ -460,3 +466,14 @@ func get_facing_vector() -> Vector2:
 		Facing.LEFT:
 			return Vector2.LEFT
 	return Vector2.RIGHT
+
+
+func _start_dash(d: Vector2) -> void:
+	_dash_buffer = 0.0
+	_dash_vec = d.normalized()
+	_dash_left = dash_time
+	_dash_cd = dash_cooldown
+	velocity = _dash_vec * dash_speed
+	if health != null:
+		health.set_invulnerable(dash_time + 0.05)
+	Sfx.play("dash", -4.0)

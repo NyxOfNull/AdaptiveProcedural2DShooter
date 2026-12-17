@@ -30,7 +30,12 @@ func _ready() -> void:
 
 func _on_level_started(level: int, total: int) -> void:
 	level_label.text = "Level %d / %d" % [level, total]
-	_show_banner("LEVEL %d" % level, Color.WHITE)
+	var text := "LEVEL %d" % level
+	var color := Color.WHITE
+	if manager.is_boss_level():
+		text = "BOSS - LEVEL %d" % level
+		color = Color(1.0, 0.45, 0.4)
+	_show_banner(text, color)
 
 
 func _show_banner(text: String, color: Color) -> void:

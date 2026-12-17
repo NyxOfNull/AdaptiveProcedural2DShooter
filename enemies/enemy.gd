@@ -31,6 +31,8 @@ const MAX_ORBS := 6
 @export var score_value: int = 10
 ## What this enemy can drop besides XP (coins, hearts ...). Add DropEntry items in the Inspector.
 @export var drops: Array[DropEntry] = []
+## Seconds to wait after the death animation before the enemy fades away (bosses use 3).
+@export var death_hold: float = 0.0
 
 @export_group("Attack")
 @export var attack_range: float = 14.0      # melee ~14; ranged enemies use ~130
@@ -43,10 +45,24 @@ const MAX_ORBS := 6
 @export var art_faces_left: bool = false
 
 @export_group("Sounds")
-## File names in res://audio/sfx (no extension). Empty = silent.
-@export var attack_sound: String = "enemy_attack"
-@export var hurt_sound: String = "enemy_hit"
-@export var die_sound: String = "enemy_die"
+## Each event: assign a sound file (Stream) OR type a file name from res://audio/sfx (Sound).
+## Both empty = the default sound. Type "none" in a Sound field to silence that event.
+@export var sounds_enabled: bool = true
+@export_subgroup("Attack")
+@export var attack_stream: AudioStream
+@export var attack_sound: String = ""
+@export_subgroup("Shoot (projectile fired)")
+@export var shoot_stream: AudioStream
+@export var shoot_sound: String = ""
+@export_subgroup("Hit player")
+@export var hit_player_stream: AudioStream
+@export var hit_player_sound: String = ""
+@export_subgroup("Hurt (this enemy is hit)")
+@export var hurt_stream: AudioStream
+@export var hurt_sound: String = ""
+@export_subgroup("Die")
+@export var die_stream: AudioStream
+@export var die_sound: String = ""
 
 @onready var sprite: Node2D = $Sprite
 @onready var health: Health = $Health
@@ -178,6 +194,7 @@ func _try_attack() -> void:
 	_face_toward(target)
 	_orient_attack_area()
 	_play("attack", true)
+	_sfx(attack_stream, attack_sound, "enemy_attack")
 	var delay := maxf(_attack_delay(), 0.04)   # at least one physics step, so the zone has moved
 	if windup_flash:
 		sprite.modulate = Color(1.0, 0.9, 0.4)
@@ -188,7 +205,6 @@ func _try_attack() -> void:
 		sprite.modulate = Color.WHITE
 	var t := _find_target()
 	if t != null:
-		Sfx.play_at(attack_sound, global_position)
 		_perform_attack(t)
 	if finish_animation:
 		var rest := _attack_anim_length() - delay
@@ -229,14 +245,14 @@ func _perform_attack(t: Node2D) -> void:
 func _hurt(t: Node2D) -> void:
 	for child in t.get_children():
 		if child is Health:
-			child.take_damage(attack_damage, self)
+			if child.take_damage(attack_damage, self):
+				notify_hit(t)
 			return
-
 
 # ---------------------------------------------------------------- health reactions
 
 func _on_damaged(_amount: float, _source: Node) -> void:
-	Sfx.play_at(hurt_sound, global_position, -2.0, 0.1)
+	_sfx(hurt_stream, hurt_sound, "enemy_hit", -2.0, 0.1)
 	if state == State.IDLE:
 		state = State.CHASE                  # being shot wakes the enemy up
 	sprite.modulate = Color(1.0, 0.4, 0.4)
@@ -251,7 +267,7 @@ func _on_died() -> void:
 	set_deferred("collision_layer", 0)
 	set_deferred("collision_mask", 0)
 	died.emit()
-	Sfx.play_at(die_sound, global_position)
+	_sfx(die_stream, die_sound, "enemy_die")
 	_drop_xp()
 	_drop_loot()
 	get_tree().call_group("run_stats", "add_kill", score_value)
@@ -263,8 +279,8 @@ func _on_died() -> void:
 			_apply_flip(death_name)
 			wait = _anim_duration(death_name)
 	var tween := create_tween()
-	if wait > 0.0:
-		tween.tween_interval(wait)           # let the death animation finish before fading
+	if wait + death_hold > 0.0:
+		tween.tween_interval(wait + death_hold)          # let the death animation finish before fading
 	tween.tween_property(sprite, "modulate:a", 0.0, 0.3)
 	tween.tween_callback(queue_free)
 
@@ -398,3 +414,14 @@ func _drop_loot() -> void:
 func wake() -> void:
 	if state == State.IDLE:
 		state = State.CHASE
+
+
+func _sfx(stream: AudioStream, sound_name: String, default_name: String, volume_db: float = 0.0, pitch: float = 0.0) -> void:
+	if sounds_enabled:
+		Sfx.play_custom(stream, sound_name, default_name, global_position, volume_db, pitch)
+
+
+## Called when this enemy's attack or projectile damages the target.
+func notify_hit(target: Node2D) -> void:
+	if sounds_enabled:
+		Sfx.play_custom(hit_player_stream, hit_player_sound, "hit_player", target.global_position, -2.0)

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cw4dx56oybtvp"]
+
+[ext_resource type="Script" uid="uid://dngjsb844acwu" path="res://bosses/boss_bar.gd" id="1_bar"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0, 0, 0, 0.65)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(0.82, 0.2, 0.28, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="BossBar" type="CanvasLayer" unique_id=847459876]
+script = ExtResource("1_bar")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1087867186]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 52
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Box" type="VBoxContainer" parent="Margin" unique_id=438141467]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="BossName" type="Label" parent="Margin/Box" unique_id=1518762216]
+unique_name_in_owner = true
+layout_mode = 2
+text = "BOSS"
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="Margin/Box" unique_id=1860182243]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 14)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+show_percentage = false

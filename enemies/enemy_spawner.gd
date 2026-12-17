@@ -51,6 +51,8 @@ func _spawn() -> void:
 	for id in range(dungeon.rooms.size()):
 		if skip_start_room and id == start_id:
 			continue
+		if manager != null and manager.is_boss_level() and id == dungeon.get_exit_room_id():
+			continue                          # the boss fights alone in the exit room
 		var rect: Rect2i = dungeon.get_room_rect_tiles(id).grow(-1)   # keep off the wall edges
 		var count := rng.randi_range(mini(lo, hi), hi)
 		for k in range(count):
