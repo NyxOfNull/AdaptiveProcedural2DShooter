@@ -12,7 +12,7 @@
 [sub_resource type="Resource" id="Resource_ce0hp"]
 script = ExtResource("2_07w3c")
 scene = ExtResource("3_mi4q3")
-max_count = 4
+max_count = 8
 metadata/_custom_type_script = "uid://cu7btyem8x6fh"
 
 [sub_resource type="Resource" id="Resource_lrjao"]
@@ -441,11 +441,11 @@ size = Vector2(41.5, 45.5)
 
 [node name="Charger" type="CharacterBody2D" unique_id=368894298]
 script = ExtResource("1_fj4qk")
-move_speed = 100.0
+move_speed = 85.0
 attack_hit_frame = 9
 windup_flash = false
-xp_drop = 8
-score_value = 30
+xp_drop = 22
+score_value = 55
 drops = Array[ExtResource("2_07w3c")]([SubResource("Resource_ce0hp"), SubResource("Resource_lrjao")])
 attack_range = 18.44
 attack_damage = 20.0

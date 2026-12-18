@@ -6,13 +6,13 @@
 [ext_resource type="Script" uid="uid://cu7btyem8x6fh" path="res://pickups/drop_entry.gd" id="4_scr"]
 [ext_resource type="PackedScene" uid="uid://dmfoqnprod5ck" path="res://pickups/coin.tscn" id="5_pac"]
 [ext_resource type="PackedScene" uid="uid://c40wk2yn4tadh" path="res://pickups/heart.tscn" id="6_pac"]
-[ext_resource type="PackedScene" path="res://enemies/imp/imp_fireball.tscn" id="7_pac"]
+[ext_resource type="PackedScene" uid="uid://dq5q1ng1mfsic" path="res://enemies/imp/imp_fireball.tscn" id="7_pac"]
 
 [sub_resource type="Resource" id="Drop33"]
 script = ExtResource("4_scr")
 scene = ExtResource("5_pac")
 min_count = 0
-max_count = 2
+max_count = 3
 
 [sub_resource type="Resource" id="Drop34"]
 script = ExtResource("4_scr")
@@ -303,13 +303,13 @@ script = ExtResource("1_scr")
 projectile_scene = ExtResource("7_pac")
 spread_degrees = 3.0
 muzzle_offset = Vector2(0, -7)
-move_speed = 58.0
+move_speed = 45.0
 attack_hit_frame = 3
 windup_flash = false
-xp_drop = 4
-score_value = 20
+xp_drop = 7
+score_value = 15
 drops = Array[ExtResource("4_scr")]([SubResource("Drop33"), SubResource("Drop34")])
-attack_range = 120.0
+attack_range = 80.0
 attack_damage = 9.0
 attack_cooldown = 1.7
 attack_windup = 0.3
@@ -318,8 +318,8 @@ attack_windup = 0.3
 position = Vector2(0, -20)
 scale = Vector2(1.25, 1.25)
 sprite_frames = SubResource("Frames32")
-animation = &"hurt"
-frame = 3
+animation = &"attack"
+frame = 5
 frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1209233209]
@@ -328,5 +328,5 @@ shape = SubResource("Shape_body")
 
 [node name="Health" type="Node" parent="." unique_id=407992181]
 script = ExtResource("2_scr")
-max_health = 35.0
+max_health = 22.0
 invulnerability_time = 0.0

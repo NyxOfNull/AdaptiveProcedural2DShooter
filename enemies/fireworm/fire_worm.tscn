@@ -15,7 +15,7 @@
 [sub_resource type="Resource" id="Resource_c1lpw"]
 script = ExtResource("3_k20mp")
 scene = ExtResource("4_6c1x4")
-max_count = 4
+max_count = 7
 metadata/_custom_type_script = "uid://cu7btyem8x6fh"
 
 [sub_resource type="Resource" id="Resource_t5vmf"]
@@ -376,11 +376,11 @@ projectile_scene = ExtResource("2_q5i6m")
 spread_degrees = 0.0
 move_speed = 54.82
 attack_hit_frame = 11
-xp_drop = 6
-score_value = 20
+xp_drop = 18
+score_value = 45
 drops = Array[ExtResource("3_k20mp")]([SubResource("Resource_c1lpw"), SubResource("Resource_t5vmf")])
 attack_range = 130.0
-attack_damage = 15.0
+attack_damage = 18.0
 attack_cooldown = 1.5
 attack_windup = 0.4
 
@@ -395,4 +395,5 @@ shape = SubResource("CircleShape2D_mdo80")
 
 [node name="Health" type="Node" parent="." unique_id=244987029]
 script = ExtResource("7_jxvir")
+max_health = 120.0
 metadata/_custom_type_script = "uid://cy1mhiivmsr46"

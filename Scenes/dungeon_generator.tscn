@@ -15,15 +15,15 @@
 [ext_resource type="Script" uid="uid://dqfcgc005it7v" path="res://levels/level_manager.gd" id="13_d2yoa"]
 [ext_resource type="Resource" uid="uid://da5ghvik2y00i" path="res://enemies/entries/skkeleton.tres" id="13_gaitn"]
 [ext_resource type="PackedScene" uid="uid://boqcgsqiwu8d3" path="res://levels/exit_portal.tscn" id="14_hwp8f"]
-[ext_resource type="Resource" uid="uid://cf03o1muhm74b" path="res://enemies/entries/charger.tres" id="14_w6ds6"]
+[ext_resource type="Resource" uid="uid://cf03o1muhm74b" path="res://enemies/entries/nightbourne.tres" id="14_w6ds6"]
 [ext_resource type="PackedScene" uid="uid://j6xdeyco6c2m" path="res://levels/level_hud.tscn" id="15_80qpe"]
 [ext_resource type="PackedScene" uid="uid://cb4gv1oeon1dw" path="res://pickups/xp_orb.tscn" id="15_gaitn"]
-[ext_resource type="Resource" uid="uid://c0jyyly5xyf1r" path="res://enemies/entries/archer.tres" id="15_w6ds6"]
+[ext_resource type="Resource" uid="uid://c0jyyly5xyf1r" path="res://enemies/entries/fire_worm.tres" id="15_w6ds6"]
 [ext_resource type="Resource" uid="uid://pedc3odsmjru" path="res://enemies/entries/ghoul.tres" id="16_353x0"]
 [ext_resource type="PackedScene" uid="uid://cd2nklvk2dh2d" path="res://levels/victory_screen.tscn" id="16_d6s3k"]
 [ext_resource type="PackedScene" uid="uid://hy83wg4mhdbs" path="res://ui/pause_menu.tscn" id="17_353x0"]
-[ext_resource type="Resource" path="res://enemies/entries/imp.tres" id="17_uhui5"]
-[ext_resource type="Resource" path="res://enemies/entries/necromancer.tres" id="18_2gw78"]
+[ext_resource type="Resource" uid="uid://c54rtic34jj4w" path="res://enemies/entries/imp.tres" id="17_uhui5"]
+[ext_resource type="Resource" uid="uid://callxgx5bkdud" path="res://enemies/entries/necromancer.tres" id="18_2gw78"]
 [ext_resource type="Script" uid="uid://dy47h5i3u7akp" path="res://bosses/boss_spawner.gd" id="19_fp3tb"]
 [ext_resource type="PackedScene" uid="uid://cjaf80adyq4ue" path="res://bosses/boss_warden.tscn" id="22_d2yoa"]
 [ext_resource type="Script" uid="uid://bqal8jdtndtsa" path="res://levels/run_stats.gd" id="22_mbg4v"]
@@ -63,7 +63,8 @@ script = ExtResource("10_ql4k2")
 [node name="EnemySpawner" type="Node2D" parent="." unique_id=2052546319]
 script = ExtResource("11_fp3tb")
 enemy_pool = Array[ExtResource("12_1v52o")]([ExtResource("13_gaitn"), ExtResource("14_w6ds6"), ExtResource("15_w6ds6"), ExtResource("16_353x0"), ExtResource("17_uhui5"), ExtResource("18_2gw78")])
-max_per_room = 3
+min_per_room = 3
+max_per_room = 5
 xp_orb_scene = ExtResource("15_gaitn")
 
 [node name="RoomLocker" type="Node2D" parent="." unique_id=1963633602]
@@ -81,6 +82,10 @@ script = ExtResource("26_ql4k2")
 script = ExtResource("13_d2yoa")
 boss_scenes = Array[PackedScene]([ExtResource("26_353x0"), ExtResource("22_d2yoa")])
 portal_scene = ExtResource("14_hwp8f")
+rooms_last = 15
+enemies_max_first = 3
+enemies_max_last = 6
+damage_mult_first = 1.2
 require_enemies_cleared = true
 heal_fraction = 0.2
 debug_start_level = 5

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyEntry" format=3 uid="uid://callxgx5bkdud"]
 
 [ext_resource type="Script" uid="uid://c5w7ovpx3v5xc" path="res://enemies/enemy_entry.gd" id="1"]
-[ext_resource type="PackedScene" path="res://enemies/necromancer/necromancer.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://q6i4wx3h4ao2" path="res://enemies/necromancer/necromancer.tscn" id="2"]
 
 [resource]
 script = ExtResource("1")

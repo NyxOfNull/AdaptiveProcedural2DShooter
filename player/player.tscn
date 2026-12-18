@@ -7,8 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cvy1m7dpcgmid" path="res://enemies/target_dummy.tscn" id="3_g6k8r"]
 [ext_resource type="Script" uid="uid://cy1mhiivmsr46" path="res://components/health.gd" id="4_yw30f"]
 [ext_resource type="Script" uid="uid://d22qh7asusvos" path="res://components/inventory.gd" id="9_hg6s5"]
-[ext_resource type="Texture2D" uid="uid://ccsojeiip0txe" path="res://weapons/pistol/pistol.png" id="9_wodsf"]
-[ext_resource type="PackedScene" uid="uid://dptstiqn625p3" path="res://weapons/pistol/pistol.tscn" id="10_32hag"]
+[ext_resource type="Texture2D" uid="uid://cyug1ho0fqqq0" path="res://weapons/sword/sword_icon.png" id="9_kb6p2"]
 [ext_resource type="Script" uid="uid://4lqtowd0rdoh" path="res://items/item_data.gd" id="10_yllr7"]
 [ext_resource type="PackedScene" uid="uid://tg0r1jmjwmp6" path="res://ui/inventory_screen.tscn" id="13_yllr7"]
 [ext_resource type="PackedScene" uid="uid://bq1wi42k3seho" path="res://ui/hotbar.tscn" id="14_kb6p2"]
@@ -436,12 +435,12 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_rkbax"]
 radius = 5.0
 
-[sub_resource type="Resource" id="Resource_hwp8f"]
+[sub_resource type="Resource" id="Resource_304gn"]
 script = ExtResource("10_yllr7")
-item_name = "Pistol"
-description = "Normal Pistol. Have 3 levels."
-icon = ExtResource("9_wodsf")
-weapon_scene = ExtResource("10_32hag")
+item_name = "Sword"
+description = "Simple Sword"
+icon = ExtResource("9_kb6p2")
+weapon_scene = ExtResource("2_qjkh3")
 metadata/_custom_type_script = "uid://4lqtowd0rdoh"
 
 [node name="Player" type="CharacterBody2D" unique_id=2052652639]
@@ -470,7 +469,7 @@ script = ExtResource("4_yw30f")
 
 [node name="Inventory" type="Node" parent="." unique_id=1917201846]
 script = ExtResource("9_hg6s5")
-starting_items = Array[ExtResource("10_yllr7")]([SubResource("Resource_hwp8f")])
+starting_items = Array[ExtResource("10_yllr7")]([SubResource("Resource_304gn")])
 
 [node name="Hotbar" parent="." unique_id=1409805485 node_paths=PackedStringArray("inventory") instance=ExtResource("14_kb6p2")]
 inventory = NodePath("../Inventory")

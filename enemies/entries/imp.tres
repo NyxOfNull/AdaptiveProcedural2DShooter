@@ -7,3 +7,4 @@
 script = ExtResource("1")
 scene = ExtResource("2")
 min_level = 2
+weight = 0.7

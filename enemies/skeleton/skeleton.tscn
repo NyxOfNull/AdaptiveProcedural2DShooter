@@ -370,17 +370,20 @@ radius = 1.5
 size = Vector2(4.635, 5.78)
 
 [node name="Skeleton" type="CharacterBody2D" unique_id=1103636893]
+scale = Vector2(5.5, 5.5)
 script = ExtResource("1_8ytsa")
-move_speed = 40.0
+attack_hit_frame = 4
+xp_drop = 9
 score_value = 20
 drops = Array[ExtResource("2_2b7ve")]([SubResource("Resource_mbg4v"), SubResource("Resource_swhr7")])
+attack_damage = 11.0
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=630762296]
 position = Vector2(0, -2.24)
 scale = Vector2(0.135, 0.135)
 sprite_frames = SubResource("SpriteFrames_7bufg")
 animation = &"attack"
-frame_progress = 0.5553463
+frame_progress = 0.76836
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1142468543]
 position = Vector2(0, -2.195)
@@ -388,7 +391,7 @@ shape = SubResource("CircleShape2D_py7os")
 
 [node name="Health" type="Node" parent="." unique_id=2109997666]
 script = ExtResource("5_bjy87")
-max_health = 30.0
+max_health = 45.0
 invulnerability_time = 0.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2122143976]
