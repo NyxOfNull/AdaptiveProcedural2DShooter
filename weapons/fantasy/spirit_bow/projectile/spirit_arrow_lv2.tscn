@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://weapons/fantasy/scripts/piercing_projectile.gd" id="1_scr"]
+[ext_resource type="Texture2D" path="res://weapons/fantasy/spirit_bow/projectile/spirit_arrow_lv2.png" id="2_tex"]
+[ext_resource type="PackedScene" path="res://effects/impact_spark.tscn" id="3_pac"]
+
+[sub_resource type="AtlasTexture" id="A1"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 0, 17, 5)
+
+[sub_resource type="AtlasTexture" id="A2"]
+atlas = ExtResource("2_tex")
+region = Rect2(17, 0, 17, 5)
+
+[sub_resource type="SpriteFrames" id="Frames1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("A1")
+}, {
+"duration": 1.0,
+"texture": SubResource("A2")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="Shape1"]
+radius = 2.8
+
+[node name="SpiritArrowLv2" type="Area2D"]
+collision_layer = 0
+collision_mask = 5
+script = ExtResource("1_scr")
+speed = 330
+lifetime = 1.2
+impact_scene = ExtResource("3_pac")
+pierce_count = 2
+damage_falloff = 0.15
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 0)
+sprite_frames = SubResource("Frames1")
+animation = &"fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape1")

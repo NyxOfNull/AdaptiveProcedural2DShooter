@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://weapons/fantasy/scripts/throttled_ranged_weapon.gd" id="1_scr"]
+[ext_resource type="Script" path="res://weapons/weapon_level.gd" id="2_scr"]
+[ext_resource type="Texture2D" path="res://weapons/fantasy/dragons_breath/art/dragons_breath_lv1.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://weapons/fantasy/dragons_breath/art/dragons_breath_lv2.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://weapons/fantasy/dragons_breath/art/dragons_breath_lv3.png" id="5_tex"]
+[ext_resource type="Texture2D" path="res://weapons/fantasy/dragons_breath/art/dragons_breath_icon.png" id="6_tex"]
+[ext_resource type="PackedScene" path="res://weapons/fantasy/dragons_breath/projectile/dragon_flame_lv1.tscn" id="7_pac"]
+[ext_resource type="PackedScene" path="res://weapons/fantasy/dragons_breath/projectile/dragon_flame_lv2.tscn" id="8_pac"]
+[ext_resource type="PackedScene" path="res://weapons/fantasy/dragons_breath/projectile/dragon_flame_lv3.tscn" id="9_pac"]
+
+[sub_resource type="Resource" id="Level1"]
+script = ExtResource("2_scr")
+xp_to_next = 16
+damage = 2.2
+cooldown = 0.08
+projectile_count = 2
+spread_degrees = 16.0
+projectile_scene = ExtResource("7_pac")
+
+[sub_resource type="Resource" id="Level2"]
+script = ExtResource("2_scr")
+xp_to_next = 24
+damage = 2.8
+cooldown = 0.075
+projectile_count = 3
+spread_degrees = 18.0
+projectile_scene = ExtResource("8_pac")
+weapon_texture = ExtResource("4_tex")
+
+[sub_resource type="Resource" id="Level3"]
+script = ExtResource("2_scr")
+xp_to_next = 0
+damage = 3.4
+cooldown = 0.06
+projectile_count = 3
+spread_degrees = 20.0
+projectile_scene = ExtResource("9_pac")
+weapon_texture = ExtResource("5_tex")
+
+[node name="DragonsBreath" type="Node2D" node_paths=PackedStringArray("visual")]
+script = ExtResource("1_scr")
+projectile_scene = ExtResource("7_pac")
+projectile_count = 2
+spread_degrees = 16.0
+muzzle_side = Vector2(31, 14)
+muzzle_up = Vector2(24, 6)
+muzzle_down = Vector2(22, 22)
+weapon_name = "Dragon's Breath"
+icon = ExtResource("6_tex")
+damage = 2.2
+cooldown = 0.08
+animation_name = ""
+attack_duration = 0.0
+attack_sound = ""
+faces_cursor = true
+recoil_pixels = 1.0
+automatic = true
+loop_sound = "fire_burst"
+loop_sound_interval = 0.22
+loop_sound_volume_db = -10.0
+levels = Array[ExtResource("2_scr")]([SubResource("Level1"), SubResource("Level2"), SubResource("Level3")])
+visual = NodePath("Visual")
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("3_tex")
+hframes = 3

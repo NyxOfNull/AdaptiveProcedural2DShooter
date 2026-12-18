@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_scr"]
+[ext_resource type="Texture2D" path="res://weapons/fantasy/spirit_bow/art/spirit_bow_icon.png" id="2_tex"]
+[ext_resource type="PackedScene" path="res://weapons/fantasy/spirit_bow/spirit_bow.tscn" id="3_pac"]
+
+[resource]
+script = ExtResource("1_scr")
+item_name = "Spirit Bow"
+description = "A bow strung with moonlight. Ghostly arrows pass through several enemies."
+icon = ExtResource("2_tex")
+weapon_scene = ExtResource("3_pac")

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_scr"]
+[ext_resource type="Texture2D" path="res://weapons/fantasy/radiant_scepter/art/radiant_scepter_icon.png" id="2_tex"]
+[ext_resource type="PackedScene" path="res://weapons/fantasy/radiant_scepter/radiant_scepter.tscn" id="3_pac"]
+
+[resource]
+script = ExtResource("1_scr")
+item_name = "Radiant Scepter"
+description = "A holy scepter. Hold the button for a continuous beam that burns everything in its path."
+icon = ExtResource("2_tex")
+weapon_scene = ExtResource("3_pac")

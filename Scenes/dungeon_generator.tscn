@@ -6,14 +6,19 @@
 [ext_resource type="Script" uid="uid://bbgdnh1pggsju" path="res://pickups/pickup_spawner.gd" id="4_gaitn"]
 [ext_resource type="PackedScene" uid="uid://807vqn5b5k5m" path="res://pickups/pickup.tscn" id="5_w6ds6"]
 [ext_resource type="Script" uid="uid://4lqtowd0rdoh" path="res://items/item_data.gd" id="6_q8fek"]
-[ext_resource type="Resource" uid="uid://bxsnds0x5qwen" path="res://items/sword_item.tres" id="7_mbg4v"]
 [ext_resource type="Resource" uid="uid://bx5r0sra7ko8r" path="res://items/shotgun_item.tres" id="8_swhr7"]
 [ext_resource type="Resource" uid="uid://b07ymc5d78xdk" path="res://items/pistol_item.tres" id="9_2dvlo"]
+[ext_resource type="Resource" path="res://items/dragons_breath_item.tres" id="9_txply"]
+[ext_resource type="Resource" path="res://items/ember_wand_item.tres" id="10_la52k"]
 [ext_resource type="Script" uid="uid://b17gdolk54sql" path="res://enemies/dungeon_navigation.gd" id="10_ql4k2"]
 [ext_resource type="Script" uid="uid://1haqyhmgh135" path="res://enemies/enemy_spawner.gd" id="11_fp3tb"]
+[ext_resource type="Resource" path="res://items/radiant_scepter_item.tres" id="11_pqpg5"]
 [ext_resource type="Script" uid="uid://c5w7ovpx3v5xc" path="res://enemies/enemy_entry.gd" id="12_1v52o"]
+[ext_resource type="Resource" path="res://items/runic_repeater_item.tres" id="12_igxje"]
 [ext_resource type="Script" uid="uid://dqfcgc005it7v" path="res://levels/level_manager.gd" id="13_d2yoa"]
 [ext_resource type="Resource" uid="uid://da5ghvik2y00i" path="res://enemies/entries/skkeleton.tres" id="13_gaitn"]
+[ext_resource type="Resource" path="res://items/seeker_grimoire_item.tres" id="13_rsyb5"]
+[ext_resource type="Resource" path="res://items/spirit_bow_item.tres" id="14_b1kfy"]
 [ext_resource type="PackedScene" uid="uid://boqcgsqiwu8d3" path="res://levels/exit_portal.tscn" id="14_hwp8f"]
 [ext_resource type="Resource" uid="uid://cf03o1muhm74b" path="res://enemies/entries/nightbourne.tres" id="14_w6ds6"]
 [ext_resource type="PackedScene" uid="uid://j6xdeyco6c2m" path="res://levels/level_hud.tscn" id="15_80qpe"]
@@ -55,7 +60,7 @@ tile_set = ExtResource("2_7ql10")
 [node name="PickupSpawner" type="Node2D" parent="." unique_id=1612830475]
 script = ExtResource("4_gaitn")
 pickup_scene = ExtResource("5_w6ds6")
-loot_pool = Array[ExtResource("6_q8fek")]([ExtResource("7_mbg4v"), ExtResource("8_swhr7"), ExtResource("9_2dvlo")])
+loot_pool = Array[ExtResource("6_q8fek")]([ExtResource("8_swhr7"), ExtResource("9_2dvlo"), ExtResource("9_txply"), ExtResource("10_la52k"), ExtResource("11_pqpg5"), ExtResource("12_igxje"), ExtResource("13_rsyb5"), ExtResource("14_b1kfy")])
 
 [node name="Navigation" type="Node" parent="." unique_id=565766435]
 script = ExtResource("10_ql4k2")
@@ -101,6 +106,7 @@ manager = NodePath("../LevelManager")
 
 [node name="RunStats" type="Node" parent="." unique_id=1737775154]
 script = ExtResource("22_mbg4v")
+score_per_coin = 2
 level_clear_bonus = 50
 
 [node name="ScoreHud" parent="." unique_id=648176267 node_paths=PackedStringArray("stats") instance=ExtResource("23_swhr7")]

@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://weapons/projectile.gd" id="1_scr"]
+[ext_resource type="Texture2D" path="res://weapons/fantasy/ember_wand/projectile/ember_bolt_lv2.png" id="2_tex"]
+[ext_resource type="PackedScene" path="res://effects/impact_fire.tscn" id="3_pac"]
+
+[sub_resource type="AtlasTexture" id="A1"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 0, 14, 9)
+
+[sub_resource type="AtlasTexture" id="A2"]
+atlas = ExtResource("2_tex")
+region = Rect2(14, 0, 14, 9)
+
+[sub_resource type="AtlasTexture" id="A3"]
+atlas = ExtResource("2_tex")
+region = Rect2(28, 0, 14, 9)
+
+[sub_resource type="SpriteFrames" id="Frames1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("A1")
+}, {
+"duration": 1.0,
+"texture": SubResource("A2")
+}, {
+"duration": 1.0,
+"texture": SubResource("A3")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="Shape1"]
+radius = 3.2
+
+[node name="EmberBoltLv2" type="Area2D"]
+collision_layer = 0
+collision_mask = 5
+script = ExtResource("1_scr")
+speed = 270
+lifetime = 1.1
+impact_scene = ExtResource("3_pac")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(-2.6, 0)
+sprite_frames = SubResource("Frames1")
+animation = &"fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape1")

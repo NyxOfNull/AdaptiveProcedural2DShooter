@@ -18,7 +18,9 @@ config/icon="uid://1q6hi7pexph4"
 
 [display]
 
+window/size/mode=3
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [physics]
 

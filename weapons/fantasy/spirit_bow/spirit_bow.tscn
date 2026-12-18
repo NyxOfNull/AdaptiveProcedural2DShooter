@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://weapons/ranged_weapon.gd" id="1_scr"]
+[ext_resource type="Script" path="res://weapons/weapon_level.gd" id="2_scr"]
+[ext_resource type="Texture2D" path="res://weapons/fantasy/spirit_bow/art/spirit_bow_lv1.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://weapons/fantasy/spirit_bow/art/spirit_bow_lv2.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://weapons/fantasy/spirit_bow/art/spirit_bow_lv3.png" id="5_tex"]
+[ext_resource type="Texture2D" path="res://weapons/fantasy/spirit_bow/art/spirit_bow_icon.png" id="6_tex"]
+[ext_resource type="PackedScene" path="res://weapons/fantasy/spirit_bow/projectile/spirit_arrow_lv1.tscn" id="7_pac"]
+[ext_resource type="PackedScene" path="res://weapons/fantasy/spirit_bow/projectile/spirit_arrow_lv2.tscn" id="8_pac"]
+[ext_resource type="PackedScene" path="res://weapons/fantasy/spirit_bow/projectile/spirit_arrow_lv3.tscn" id="9_pac"]
+
+[sub_resource type="Resource" id="Level1"]
+script = ExtResource("2_scr")
+xp_to_next = 10
+damage = 14.0
+cooldown = 0.5
+projectile_count = 1
+spread_degrees = 1.0
+projectile_scene = ExtResource("7_pac")
+
+[sub_resource type="Resource" id="Level2"]
+script = ExtResource("2_scr")
+xp_to_next = 14
+damage = 18.0
+cooldown = 0.42
+projectile_count = 1
+spread_degrees = 1.0
+projectile_scene = ExtResource("8_pac")
+weapon_texture = ExtResource("4_tex")
+
+[sub_resource type="Resource" id="Level3"]
+script = ExtResource("2_scr")
+xp_to_next = 0
+damage = 20.0
+cooldown = 0.4
+projectile_count = 2
+spread_degrees = 5.0
+projectile_scene = ExtResource("9_pac")
+weapon_texture = ExtResource("5_tex")
+
+[node name="SpiritBow" type="Node2D" node_paths=PackedStringArray("visual")]
+script = ExtResource("1_scr")
+projectile_scene = ExtResource("7_pac")
+projectile_count = 1
+spread_degrees = 1.0
+muzzle_side = Vector2(29, 18)
+muzzle_up = Vector2(24, 8)
+muzzle_down = Vector2(22, 21)
+weapon_name = "Spirit Bow"
+icon = ExtResource("6_tex")
+damage = 14.0
+cooldown = 0.5
+animation_name = ""
+attack_duration = 0.0
+attack_sound = "swing"
+faces_cursor = true
+recoil_pixels = 2.5
+levels = Array[ExtResource("2_scr")]([SubResource("Level1"), SubResource("Level2"), SubResource("Level3")])
+visual = NodePath("Visual")
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("3_tex")
+hframes = 3
