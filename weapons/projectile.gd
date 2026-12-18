@@ -64,7 +64,7 @@ func _on_body_entered(body: Node) -> void:
 	for child in body.get_children():
 		if child is Health:
 			hit_target = true
-			if child.take_damage(damage, shooter):
+			if child.take_damage(damage, shooter if is_instance_valid(shooter) else null):
 				# Lets the shooter play its "hit player" sound (enemies have that slot).
 				if is_instance_valid(shooter) and shooter.has_method("notify_hit"):
 					shooter.notify_hit(body)

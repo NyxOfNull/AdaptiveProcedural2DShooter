@@ -1,0 +1,132 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://bosses/bringer/bringer_spell.gd" id="1_scr"]
+[ext_resource type="Texture2D" path="res://bosses/bringer/art/Bringer-of-Death-SpritSheet.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="Atlas1"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas2"]
+atlas = ExtResource("2_tex")
+region = Rect2(140, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas3"]
+atlas = ExtResource("2_tex")
+region = Rect2(280, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas4"]
+atlas = ExtResource("2_tex")
+region = Rect2(420, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas5"]
+atlas = ExtResource("2_tex")
+region = Rect2(560, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas6"]
+atlas = ExtResource("2_tex")
+region = Rect2(700, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas7"]
+atlas = ExtResource("2_tex")
+region = Rect2(840, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas8"]
+atlas = ExtResource("2_tex")
+region = Rect2(980, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas9"]
+atlas = ExtResource("2_tex")
+region = Rect2(0, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas10"]
+atlas = ExtResource("2_tex")
+region = Rect2(140, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas11"]
+atlas = ExtResource("2_tex")
+region = Rect2(280, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas12"]
+atlas = ExtResource("2_tex")
+region = Rect2(420, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas13"]
+atlas = ExtResource("2_tex")
+region = Rect2(560, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas14"]
+atlas = ExtResource("2_tex")
+region = Rect2(700, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas15"]
+atlas = ExtResource("2_tex")
+region = Rect2(840, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas16"]
+atlas = ExtResource("2_tex")
+region = Rect2(980, 651, 140, 93)
+
+[sub_resource type="SpriteFrames" id="Frames17"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas13")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas14")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas15")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas16")
+}],
+"loop": false,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="BringerSpell" type="Node2D"]
+script = ExtResource("1_scr")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(2.4, -54.6)
+scale = Vector2(1.2, 1.2)
+sprite_frames = SubResource("Frames17")

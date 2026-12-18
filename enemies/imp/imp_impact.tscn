@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://7eb7aph2hcw3"]
+
+[ext_resource type="Script" uid="uid://cpdoist7750bp" path="res://effects/impact_fx.gd" id="1_fx"]
+[ext_resource type="Texture2D" uid="uid://cy25gc7k5dvfc" path="res://enemies/imp/art/Imp_Sprite_Sheet.png" id="2_tex"]
+
+[node name="ImpImpact" type="Node2D" unique_id=1373599406]
+script = ExtResource("1_fx")
+fps = 10.0
+sound = "spark"
+sound_volume_db = -8.0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1311079501]
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("2_tex")
+offset = Vector2(-12, -10)
+hframes = 2
+region_enabled = true
+region_rect = Rect2(160, 160, 64, 32)

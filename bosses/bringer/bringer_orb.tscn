@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://weapons/projectile.gd" id="1_scr"]
+[ext_resource type="Texture2D" path="res://bosses/art/boss_bullet.png" id="2_tex"]
+[ext_resource type="PackedScene" path="res://effects/impact_spark.tscn" id="3_pac"]
+
+[sub_resource type="CircleShape2D" id="Shape_b"]
+radius = 5.0
+
+[node name="BringerOrb" type="Area2D"]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_scr")
+speed = 120.0
+lifetime = 3.0
+impact_scene = ExtResource("3_pac")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.7, 0.4, 1, 1)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_b")

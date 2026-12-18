@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EnemyEntry" format=3 uid="uid://c54rtic34jj4w"]
+
+[ext_resource type="Script" uid="uid://c5w7ovpx3v5xc" path="res://enemies/enemy_entry.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://bmh12wug6pmdj" path="res://enemies/imp/imp.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+scene = ExtResource("2")
+min_level = 2

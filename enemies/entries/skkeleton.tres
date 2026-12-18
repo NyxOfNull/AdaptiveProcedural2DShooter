@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemyEntry" format=3 uid="uid://da5ghvik2y00i"]
+
+[ext_resource type="PackedScene" uid="uid://b4jv8cybi7sgv" path="res://enemies/skeleton/skeleton.tscn" id="1_xmdwh"]
+[ext_resource type="Script" uid="uid://c5w7ovpx3v5xc" path="res://enemies/enemy_entry.gd" id="2_ljkn6"]
+
+[resource]
+script = ExtResource("2_ljkn6")
+scene = ExtResource("1_xmdwh")
+min_level = 2
+metadata/_custom_type_script = "uid://c5w7ovpx3v5xc"

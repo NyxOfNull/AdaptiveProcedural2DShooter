@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemyEntry" format=3 uid="uid://pedc3odsmjru"]
+
+[ext_resource type="Script" uid="uid://c5w7ovpx3v5xc" path="res://enemies/enemy_entry.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dhc1s6saxwaq7" path="res://enemies/ghoul/ghoul.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+scene = ExtResource("2")
+min_level = 2
+weight = 2.0

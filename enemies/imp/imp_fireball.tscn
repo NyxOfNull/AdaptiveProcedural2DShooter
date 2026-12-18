@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dq5q1ng1mfsic"]
+
+[ext_resource type="Script" uid="uid://bce32w7dtxher" path="res://weapons/projectile.gd" id="1_scr"]
+[ext_resource type="PackedScene" uid="uid://7eb7aph2hcw3" path="res://enemies/imp/imp_impact.tscn" id="2_pac"]
+[ext_resource type="Texture2D" uid="uid://cy25gc7k5dvfc" path="res://enemies/imp/art/Imp_Sprite_Sheet.png" id="3_tex"]
+
+[sub_resource type="AtlasTexture" id="A1"]
+atlas = ExtResource("3_tex")
+region = Rect2(75, 184, 20, 4)
+
+[sub_resource type="AtlasTexture" id="A2"]
+atlas = ExtResource("3_tex")
+region = Rect2(107, 184, 20, 4)
+
+[sub_resource type="AtlasTexture" id="A3"]
+atlas = ExtResource("3_tex")
+region = Rect2(139, 184, 20, 4)
+
+[sub_resource type="SpriteFrames" id="Frames4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("A1")
+}, {
+"duration": 1.0,
+"texture": SubResource("A2")
+}, {
+"duration": 1.0,
+"texture": SubResource("A3")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="Shape_b"]
+radius = 4.0
+
+[node name="ImpFireball" type="Area2D" unique_id=1475178547]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_scr")
+speed = 150.0
+lifetime = 2.5
+impact_scene = ExtResource("2_pac")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=116626525]
+scale = Vector2(1.8, 1.8)
+sprite_frames = SubResource("Frames4")
+animation = &"fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1919975283]
+shape = SubResource("Shape_b")

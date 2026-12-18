@@ -30,6 +30,7 @@ func _ready() -> void:
 			var names := animated.sprite_frames.get_animation_names()
 			if names.is_empty():
 				_finish_later()
+				set_process(false)
 				return
 			anim_name = names[0]
 		animated.sprite_frames.set_animation_loop(anim_name, false)   # a looping effect would never end
